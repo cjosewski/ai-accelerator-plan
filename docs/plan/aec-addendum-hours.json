@@ -1,0 +1,199 @@
+{
+  "id": "ADDENDUM-01",
+  "source_document": "ADDENDUM-01-aec-reality-capture-vision.md",
+  "status": "included_scope_proposed_implementation_unbooked",
+  "reference_workbook_deliverables": [],
+  "scheduled": false,
+  "estimate_basis": "Unmeasured attended effort for a bounded scene, qualified existing platform prerequisites and one local worker; excludes capture procurement/travel, unattended compute and additional shared-core regression work.",
+  "hours": {
+    "Pilot": 88.0,
+    "Governed jobs": 68.0,
+    "Extension": 64.0
+  },
+  "total_hours": 220.0,
+  "milestones": [
+    {
+      "id": "AEC-A00",
+      "stage": "Pilot",
+      "deliverable": "Executable feasibility: licensed pinned tool/weight paths, reconstruction/splat smoke runs, actual IFC geometry kernel/export with GlobalId/units/placement fixture, resource log and draft acceptance profile",
+      "hours": 8.0,
+      "depends_on": [],
+      "prerequisites": "Qualified environment; usable input capture; actual IFC wheel/kernel disposition under SDD-06 D-06.3 and SDD-00 C-15"
+    },
+    {
+      "id": "AEC-A01",
+      "stage": "Pilot",
+      "deliverable": "Screened capture/IFC fixtures, source hashes, controls/checkpoints, grouped splits and labels",
+      "hours": 6.0,
+      "depends_on": [
+        "AEC-A00"
+      ],
+      "prerequisites": "A00"
+    },
+    {
+      "id": "AEC-A02",
+      "stage": "Pilot",
+      "deliverable": "Versioned local sidecars, frame/scale rules, known-transform fixtures and final frozen acceptance profile before pipeline tuning",
+      "hours": 10.0,
+      "depends_on": [
+        "AEC-A01"
+      ],
+      "prerequisites": "A01"
+    },
+    {
+      "id": "AEC-A03",
+      "stage": "Pilot",
+      "deliverable": "Reproducible photogrammetry pipeline, reconstruction and checkpoint/coverage report",
+      "hours": 12.0,
+      "depends_on": [
+        "AEC-A02"
+      ],
+      "prerequisites": "A02"
+    },
+    {
+      "id": "AEC-A04",
+      "stage": "Pilot",
+      "deliverable": "Splat pipeline, one qualified export/local viewer and held-out rendering comparison",
+      "hours": 10.0,
+      "depends_on": [
+        "AEC-A03"
+      ],
+      "prerequisites": "A03"
+    },
+    {
+      "id": "AEC-A05",
+      "stage": "Pilot",
+      "deliverable": "Prompt-assisted CV observations, baseline and labeled mask evaluation",
+      "hours": 8.0,
+      "depends_on": [
+        "AEC-A02"
+      ],
+      "prerequisites": "A02"
+    },
+    {
+      "id": "AEC-A06",
+      "stage": "Pilot",
+      "deliverable": "Small IFC geometry/alignment comparison with element IDs and negative/occlusion cases",
+      "hours": 8.0,
+      "depends_on": [
+        "AEC-A03",
+        "AEC-A05"
+      ],
+      "prerequisites": "A03, A05"
+    },
+    {
+      "id": "AEC-A07",
+      "stage": "Pilot",
+      "deliverable": "Searchable evidence sidecars and hash-verified human-approved report publication; no governed-job claim",
+      "hours": 8.0,
+      "depends_on": [
+        "AEC-A04",
+        "AEC-A06"
+      ],
+      "prerequisites": "A04, A06; working existing gateway approval path"
+    },
+    {
+      "id": "AEC-A08",
+      "stage": "Pilot",
+      "deliverable": "Final independent quality, provenance, resource and failure evidence against the frozen profile",
+      "hours": 12.0,
+      "depends_on": [
+        "AEC-A07"
+      ],
+      "prerequisites": "A07"
+    },
+    {
+      "id": "AEC-A09",
+      "stage": "Pilot",
+      "deliverable": "Reproducible walkthrough, limitations, handoff and optional capstone segment",
+      "hours": 6.0,
+      "depends_on": [
+        "AEC-A08"
+      ],
+      "prerequisites": "A08"
+    },
+    {
+      "id": "AEC-B01",
+      "stage": "Governed jobs",
+      "deliverable": "Reviewed shared spatial/job contracts, immutable artifact access and migration fixtures",
+      "hours": 12.0,
+      "depends_on": [],
+      "prerequisites": "Pilot evidence; shared-core change/freeze review"
+    },
+    {
+      "id": "AEC-B02",
+      "stage": "Governed jobs",
+      "deliverable": "Single-worker isolated GPU executor, durable queue/attempts, timeout/cancel/restart and resource ownership",
+      "hours": 24.0,
+      "depends_on": [
+        "AEC-B01"
+      ],
+      "prerequisites": "B01; qualified worker profile"
+    },
+    {
+      "id": "AEC-B03",
+      "stage": "Governed jobs",
+      "deliverable": "Gateway proposal/approval, admitted job invocation, scoped artifact reads and canonical audit correlation",
+      "hours": 16.0,
+      "depends_on": [
+        "AEC-B02"
+      ],
+      "prerequisites": "B02; SDD-10 integration"
+    },
+    {
+      "id": "AEC-B04",
+      "stage": "Governed jobs",
+      "deliverable": "Adversarial input, denied access, duplicate/restart/cancel and failed-publication tests",
+      "hours": 8.0,
+      "depends_on": [
+        "AEC-B03"
+      ],
+      "prerequisites": "B03"
+    },
+    {
+      "id": "AEC-B05",
+      "stage": "Governed jobs",
+      "deliverable": "Single-worker operational guide, quotas, retention, recovery and resource evidence",
+      "hours": 8.0,
+      "depends_on": [
+        "AEC-B04"
+      ],
+      "prerequisites": "B04"
+    },
+    {
+      "id": "AEC-C01",
+      "stage": "Extension",
+      "deliverable": "Multi-date construction-progress comparison with visibility/unknown states",
+      "hours": 20.0,
+      "depends_on": [],
+      "prerequisites": "Pilot; multiple eligible capture sessions and labels"
+    },
+    {
+      "id": "AEC-C02",
+      "stage": "Extension",
+      "deliverable": "Controlled aerial/ortho and GIS-to-BIM workflow, selected ODM/import/export adapters",
+      "hours": 16.0,
+      "depends_on": [],
+      "prerequisites": "Pilot; qualified controlled aerial dataset"
+    },
+    {
+      "id": "AEC-C03",
+      "stage": "Extension",
+      "deliverable": "One localized defect-triage task, dataset/model qualification and held-out evaluation",
+      "hours": 16.0,
+      "depends_on": [],
+      "prerequisites": "Pilot; task-specific labels and permitted model weights"
+    },
+    {
+      "id": "AEC-C04",
+      "stage": "Extension",
+      "deliverable": "Werd evidence browser and one qualified spatial view with access checks",
+      "hours": 12.0,
+      "depends_on": [
+        "AEC-B01",
+        "AEC-B03"
+      ],
+      "prerequisites": "B01, B03 artifact access; existing SDD-11 baseline available"
+    }
+  ]
+}

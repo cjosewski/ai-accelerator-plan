@@ -1,0 +1,942 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Schedule Gantt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a fixed left label column + a horizontally scrolling time grid; phases as bands, one row per deliverable, milestones on their own row. */
+:root{
+  --bg:#f7f6f2; --surface:#fffffe; --fg:#15202b; --fg-2:#4a5568; --muted:#8a98a8;
+  --line:#ddd9d0; --grid:#ebe8e0; --band:#efede6; --holiday:#f3e3c9;
+  --track:#2a78d6; --spec:#eb6834; --accent:#d97706; --today:#15202b;
+  --font:'IBM Plex Sans',system-ui,Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15202b; --surface:#1f2d3b; --fg:#f7f6f2; --fg-2:#c9d3dc; --muted:#8a98a8;
+  --line:#33475a; --grid:#263546; --band:#1b2836; --holiday:#3a2f1e;
+  --track:#3987e5; --spec:#d95926; --accent:#f2a33a; --today:#f7f6f2; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#15202b; --surface:#1f2d3b; --fg:#f7f6f2; --fg-2:#c9d3dc; --muted:#8a98a8;
+  --line:#33475a; --grid:#263546; --band:#1b2836; --holiday:#3a2f1e;
+  --track:#3987e5; --spec:#d95926; --accent:#f2a33a; --today:#f7f6f2; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-size:26px;font-weight:600;margin:0;text-wrap:balance}
+.sub{color:var(--fg-2);margin:4px 0 0;max-width:70ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--fg-2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.legend .cut{border:2px dashed var(--muted);background:transparent}
+.legend .ms{width:0;height:0;border:7px solid transparent;border-bottom-color:var(--muted);border-radius:0;transform:translateY(-6px) scale(1,.55)}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;position:relative}
+svg{display:block;font-family:var(--font)}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.4;max-width:320px;opacity:0;transition:opacity .12s;z-index:5}
+.tip b{display:block;font-weight:600}
+.tip .k{color:var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{background:var(--band);font-weight:600;font-size:12px;letter-spacing:.03em}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.tablewrap{overflow-x:auto}
+.note{color:var(--muted);font-size:12px;max-width:90ch}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">AI Accelerator · Track 5 · 40 h/week</p>
+      <h1>Track 5 delivery targets at 40 hours per week</h1>
+      <p class="sub">Execution schedule adopted 2026-11-14 from the implementation plan: 37 deliverables (672 reference hours). AI Accelerator mini-courses have flexible learning windows through the bootcamp end, 2027-02-14, not hard individual deadlines. The separately recorded last live lecture is 2027-02-11; mini-projects retain their own planning rows. capstone demo 2027-04-20; product release 2027-05-27. Dates do not replace SDD estimates or acceptance gates.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="legend">
+      <span><i style="background:var(--track)"></i>Track-required</span>
+      <span><i style="background:var(--spec)"></i>Specialization</span>
+      <span><i class="cut"></i>Cut-first (dashed)</span>
+      <span><i class="ms"></i>Milestone / gate</span>
+      <span><i style="background:var(--holiday);border:1px solid var(--line)"></i>Holiday risk</span>
+    </div>
+    <div>
+      <button class="btn" id="btnChart" aria-pressed="true">Chart</button>
+      <button class="btn" id="btnTable" aria-pressed="false">Table</button>
+    </div>
+  </div>
+
+  <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+  <div class="tablewrap" id="tableview" hidden></div>
+  <p class="note">Generated from project.json (semantic SHA-256 6c63af051a9d8830832664a366abc70aa6b847cb8e50a89be3a09c754bdc92ff). Edit the registry and regenerate. Gross capacity 1182.86 h leaves 510.857 h before holiday reductions and rework; course time sits outside the 40 h/week (D-PLAN.7). Four addenda total 676 h; only the booked part shown below is scheduled. All three domains remain Must. Mini Project 3 is P2-02/#10; MP1 is P1-03/#4; the General prerequisite is P3-08/#3. The historical 652 → 782 reconciliation is not reproduced here; it is not an editable schedule.</p>
+</div>
+
+<script id="data" type="application/json">{
+ "source": "project.json",
+ "source_sha256": "6c63af051a9d8830832664a366abc70aa6b847cb8e50a89be3a09c754bdc92ff",
+ "hoursPerWeek": 40,
+ "lastLecture": "2027-02-11",
+ "bootcampEnd": "2027-02-14",
+ "phases": [
+  {
+   "n": 1,
+   "name": "Foundations",
+   "start": "2026-11-02",
+   "end": "2026-11-22",
+   "days": 21
+  },
+  {
+   "n": 2,
+   "name": "Core Skills",
+   "start": "2026-11-23",
+   "end": "2026-12-17",
+   "days": 25
+  },
+  {
+   "n": 3,
+   "name": "Specialization",
+   "start": "2026-12-18",
+   "end": "2027-02-11",
+   "days": 56
+  },
+  {
+   "n": 4,
+   "name": "Governance \u0026 Domain",
+   "start": "2027-02-12",
+   "end": "2027-04-09",
+   "days": 57
+  },
+  {
+   "n": 5,
+   "name": "Capstone \u0026 Product",
+   "start": "2027-04-10",
+   "end": "2027-05-27",
+   "days": 48
+  }
+ ],
+ "tasks": [
+  {
+   "id": "P1-01",
+   "name": "Bootcamp mini-courses, block 1",
+   "cat": "Track-required",
+   "phase": 1,
+   "hours": 20,
+   "priority": "Must",
+   "deps": "",
+   "notes": "AI Accelerator bootcamp mini-courses and exercises, with a flexible learning window through the February 14, 2027 bootcamp end; no hard individual deadline. MP1 (#4) and MP2 (#5) remain separate. D-PLAN.51.",
+   "start": "2026-11-02",
+   "end": "2027-02-14",
+   "issueNumber": 1,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "learning_window"
+  },
+  {
+   "id": "P1-03",
+   "name": "Mini Project 1",
+   "cat": "Track-required",
+   "phase": 1,
+   "hours": 26,
+   "priority": "Must",
+   "deps": "P1-01",
+   "notes": "Includes the course's evidence requirements (course material, not reproduced here) and its own private repository.",
+   "start": "2026-11-13",
+   "end": "2026-11-29",
+   "issueNumber": 4,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P1-04",
+   "name": "Mini Project 2",
+   "cat": "Track-required",
+   "phase": 2,
+   "hours": 22,
+   "priority": "Must",
+   "deps": "P1-01",
+   "notes": "Any engineering adaptation is Chad's decision (D-PLAN.54); the official course requirements (course material, not reproduced here) apply until he changes them. Includes project evidence overhead.",
+   "start": "2026-11-30",
+   "end": "2026-12-06",
+   "issueNumber": 5,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P1-05",
+   "name": "Open corpora plus code-task datasets",
+   "cat": "Specialization",
+   "phase": 1,
+   "hours": 22,
+   "priority": "Must",
+   "deps": "",
+   "notes": "Gate 1: corpora licensed for public portfolio use; no third-party proprietary or confidential material",
+   "start": "2026-11-19",
+   "end": "2026-12-03",
+   "issueNumber": 6,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P1-06",
+   "name": "Portfolio site: scaffold and deploy",
+   "cat": "Track-required",
+   "phase": 2,
+   "hours": 8,
+   "priority": "Should",
+   "deps": "",
+   "notes": "Portfolio home; blogs and demo videos land here",
+   "start": "2026-11-28",
+   "end": "2026-11-30",
+   "issueNumber": 8,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P2-01",
+   "name": "Bootcamp mini-courses, block 2",
+   "cat": "Track-required",
+   "phase": 2,
+   "hours": 12,
+   "priority": "Must",
+   "deps": "P1-01",
+   "notes": "",
+   "start": "2026-12-03",
+   "end": "2027-02-14",
+   "issueNumber": 9,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "learning_window"
+  },
+  {
+   "id": "P2-02",
+   "name": "Mini Project 3",
+   "cat": "Track-required",
+   "phase": 2,
+   "hours": 20,
+   "priority": "Must",
+   "deps": "P2-01",
+   "notes": "Mini Project 3 is GitHub issue #10. Any engineering adaptation is Chad's decision (D-PLAN.54); the official course requirements (course material, not reproduced here) apply until he changes them. Public availability alone is not permission to upload.",
+   "start": "2026-12-05",
+   "end": "2026-12-09",
+   "issueNumber": 10,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P2-03",
+   "name": "Mini Project 4",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 24,
+   "priority": "Must",
+   "deps": "P2-01",
+   "notes": "Any engineering adaptation is Chad's decision (D-PLAN.54); the official course requirements (course material, not reproduced here) apply until he changes them.",
+   "start": "2026-12-19",
+   "end": "2026-12-27",
+   "issueNumber": 11,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P2-04",
+   "name": "Engineering-aware chunker v1: Tree-sitter + GeoPackage, IFC, Unity YAML, ShaderLab",
+   "cat": "Specialization",
+   "phase": 2,
+   "hours": 30,
+   "priority": "Must",
+   "deps": "P1-05",
+   "notes": "Gate 2: parses formats from all three domains",
+   "start": "2026-12-09",
+   "end": "2026-12-17",
+   "issueNumber": 12,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P2-05",
+   "name": "Repository-scale RAG on the GIS corpus, with dependency-graph embeddings",
+   "cat": "Specialization",
+   "phase": 3,
+   "hours": 22,
+   "priority": "Must",
+   "deps": "P2-04",
+   "notes": "Includes a repo-scale code understanding model",
+   "start": "2026-12-27",
+   "end": "2027-01-05",
+   "issueNumber": 13,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P2-06",
+   "name": "Open-source contribution accepted upstream",
+   "cat": "Track-required",
+   "phase": 2,
+   "hours": 16,
+   "priority": "Must",
+   "deps": "",
+   "notes": "Project goal: a contribution accepted upstream (D-PLAN.17). Start early: acceptance depends on maintainers.",
+   "start": "2026-12-17",
+   "end": "2027-01-30",
+   "issueNumber": 35,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P2-07",
+   "name": "Engineering blog: synthetic data and LLM-judge evaluation (MP1–MP2 write-up)",
+   "cat": "Track-required",
+   "phase": 2,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "P1-04",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h). Reuses legacy issue #37.",
+   "start": "2026-12-07",
+   "end": "2026-12-08",
+   "issueNumber": 37,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-01",
+   "name": "Bootcamp mini-courses, block 3",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 12,
+   "priority": "Must",
+   "deps": "P2-01",
+   "notes": "",
+   "start": "2027-01-05",
+   "end": "2027-02-14",
+   "issueNumber": 16,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "learning_window"
+  },
+  {
+   "id": "P3-02",
+   "name": "FIM fine-tune of a code LLM on engineering code (LoRA)",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 24,
+   "priority": "Must",
+   "deps": "P3-01",
+   "notes": "FIM is a separate project experiment, not Mini Project 5. Its full result is Full scope in SDD-12; this reference allowance does not establish the required SDD milestone cost.",
+   "start": "2027-01-08",
+   "end": "2027-04-26",
+   "issueNumber": 17,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-03",
+   "name": "Mini Project 5",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 18,
+   "priority": "Must",
+   "deps": "P3-01",
+   "notes": "Standalone MP5 is issue #46. Engineering question/code pairs are Chad's adaptation (D-PLAN.54). Program requirement (course material, not reproduced here).",
+   "start": "2027-01-10",
+   "end": "2027-01-13",
+   "issueNumber": 46,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-04",
+   "name": "Governance gateway skeleton: LangGraph, audit log, HITL gates, routing policy",
+   "cat": "Specialization",
+   "phase": 3,
+   "hours": 30,
+   "priority": "Must",
+   "deps": "P2-04",
+   "notes": "Gate 3 needs real integrated approval/audit, standards, sandbox/evaluation and the seven-package freeze; a skeleton is not acceptance. SDD-10 Core remains 64 h. External MCP/IDE ingress is additional Full scope.",
+   "start": "2027-01-25",
+   "end": "2027-03-13",
+   "issueNumber": 18,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-05",
+   "name": "Eval harness: numerical drift counts as failure",
+   "cat": "Specialization",
+   "phase": 4,
+   "hours": 16,
+   "priority": "Must",
+   "deps": "P2-04",
+   "notes": "",
+   "start": "2027-02-15",
+   "end": "2027-04-07",
+   "issueNumber": 20,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-06",
+   "name": "Standard code benchmarks and loop efficiency",
+   "cat": "Specialization",
+   "phase": 5,
+   "hours": 18,
+   "priority": "Must",
+   "deps": "P3-05",
+   "notes": "Reported beside the domain evals",
+   "start": "2027-04-20",
+   "end": "2027-04-24",
+   "issueNumber": 47,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-07",
+   "name": "Research-paper blog: a coding-agent paper simplified",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h).",
+   "start": "2027-02-07",
+   "end": "2027-02-09",
+   "issueNumber": 22,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-08",
+   "name": "General prerequisite (not applicable)",
+   "cat": "Track-required",
+   "phase": 1,
+   "hours": 30,
+   "priority": "Must",
+   "deps": "",
+   "notes": "Not applicable to Track 5 (owner correction, 2026-11-20, D-PLAN.15). Issue #3 closed 2026-11-20. The 30 h allowance is released; the row is retained for identity.",
+   "start": "2026-11-09",
+   "end": "2026-11-09",
+   "issueNumber": 3,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-09",
+   "name": "Research-paper blog: a retrieval/RAG paper simplified (after MP3–MP4)",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "P2-02",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h).",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "issueNumber": 280,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-10",
+   "name": "Research-paper blog: a fine-tuning paper simplified (after MP5)",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "P3-03",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h).",
+   "start": "2027-01-14",
+   "end": "2027-01-15",
+   "issueNumber": 281,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P3-11",
+   "name": "Engineering blog: multi-agent engineering review in practice (MP6–MP7 write-up)",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "P4-03",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h).",
+   "start": "2027-01-26",
+   "end": "2027-01-27",
+   "issueNumber": 282,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-01",
+   "name": "Bootcamp mini-courses, block 4",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "P3-01",
+   "notes": "",
+   "start": "2027-01-13",
+   "end": "2027-02-14",
+   "issueNumber": 23,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "learning_window"
+  },
+  {
+   "id": "P4-02",
+   "name": "Mini Project 6",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 30,
+   "priority": "Must",
+   "deps": "P4-01",
+   "notes": "Any engineering adaptation is Chad's decision (D-PLAN.54); the official course requirements (course material, not reproduced here) apply until he changes them. Any post-freeze core change needs all three-domain revalidation.",
+   "start": "2027-01-14",
+   "end": "2027-01-20",
+   "issueNumber": 24,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-03",
+   "name": "Mini Project 7",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 24,
+   "priority": "Must",
+   "deps": "P4-01",
+   "notes": "Any engineering adaptation is Chad's decision (D-PLAN.54); the official course requirements (course material, not reproduced here) apply until he changes them.",
+   "start": "2027-01-20",
+   "end": "2027-01-25",
+   "issueNumber": 25,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-04",
+   "name": "Domain project (GIS corpus)",
+   "cat": "Track-required",
+   "phase": 4,
+   "hours": 20,
+   "priority": "Must",
+   "deps": "P2-05, P3-04, P3-08",
+   "notes": "The 20 h reference includes a proposed 10 h reuse saving from MP3–5. No identical SDD work package or acceptance evidence has been transferred; SDD-13 Core remains 47.25 h. All required work remains.",
+   "start": "2027-03-15",
+   "end": "2027-03-23",
+   "issueNumber": 26,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-05",
+   "name": "Domain project (AEC corpus) with standards-compliance subagent",
+   "cat": "Track-required",
+   "phase": 4,
+   "hours": 20,
+   "priority": "Must",
+   "deps": "P3-04, P3-08",
+   "notes": "The 20 h reference includes a proposed 10 h reuse saving from MP2. No identical SDD work package or acceptance evidence has been transferred; SDD-14 Core remains 45.5 h. All required work remains.",
+   "start": "2027-03-23",
+   "end": "2027-03-31",
+   "issueNumber": 27,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-06",
+   "name": "Domain project (M\u0026S corpus)",
+   "cat": "Track-required",
+   "phase": 4,
+   "hours": 30,
+   "priority": "Must",
+   "deps": "P3-02, P3-05, P3-08",
+   "notes": "SFT on mined test pairs, execution-based eval; Gate 4",
+   "start": "2027-03-31",
+   "end": "2027-04-07",
+   "issueNumber": 28,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-07",
+   "name": "Bootcamp mini-courses, block 5",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 12,
+   "priority": "Must",
+   "deps": "P4-01",
+   "notes": "AI Accelerator bootcamp mini-courses use a flexible learning window through the February 14, 2027 bootcamp end; no hard individual deadline. Blogs and portfolio outputs remain separate deliverables. D-PLAN.51.",
+   "start": "2027-01-30",
+   "end": "2027-02-14",
+   "issueNumber": 30,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "learning_window"
+  },
+  {
+   "id": "P4-08",
+   "name": "Mini Project 8",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 26,
+   "priority": "Must",
+   "deps": "P4-07",
+   "notes": "Any engineering adaptation is Chad's decision (D-PLAN.54); the official course requirements (course material, not reproduced here) apply until he changes them. Later reuse cannot substitute for Gate 3 evidence or bypass core-freeze revalidation.",
+   "start": "2027-02-02",
+   "end": "2027-02-07",
+   "issueNumber": 31,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-09",
+   "name": "Engineering blog for engineering-firm decision-makers (persona-specific)",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h). Reference dependency on P4-04 dropped 2026-11-14: the implementation plan schedules this work earlier.",
+   "start": "2027-02-09",
+   "end": "2027-02-10",
+   "issueNumber": 29,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-10",
+   "name": "Engineering blog for a general audience",
+   "cat": "Track-required",
+   "phase": 3,
+   "hours": 8,
+   "priority": "Must",
+   "deps": "",
+   "notes": "Blog deliverable (D-PLAN.56, 8 h). Reference dependency on P4-05 dropped 2026-11-14: the implementation plan schedules this work earlier.",
+   "start": "2027-02-10",
+   "end": "2027-02-12",
+   "issueNumber": 36,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-11",
+   "name": "Portfolio outputs",
+   "cat": "Track-required",
+   "phase": 4,
+   "hours": 6,
+   "priority": "Must",
+   "deps": "P4-07",
+   "notes": "Portfolio outputs; output work separate from the flexible mini-course learning window (D-PLAN.51).",
+   "start": "2027-02-12",
+   "end": "2027-02-13",
+   "issueNumber": 38,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P4-12",
+   "name": "Portfolio milestones",
+   "cat": "Track-required",
+   "phase": 4,
+   "hours": 10,
+   "priority": "Must",
+   "deps": "P4-11",
+   "notes": "Program requirement (course material, not reproduced here)",
+   "start": "2027-02-13",
+   "end": "2027-02-15",
+   "issueNumber": 48,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P5-02",
+   "name": "Werd: thin client over the gateway API (chat + approval surface)",
+   "cat": "Specialization",
+   "phase": 5,
+   "hours": 20,
+   "priority": "Cut-first",
+   "deps": "P3-04",
+   "notes": "Demo surface for the capstone",
+   "start": "2027-04-26",
+   "end": "2027-05-05",
+   "issueNumber": 21,
+   "issueUrl": null,
+   "externalDeps": [],
+   "dateSemantics": "reference_window"
+  },
+  {
+   "id": "P5-03",
+   "name": "Capstone integration, evals, docs and demo video on a rented 4-8 GPU node",
+   "cat": "Track-required",
+   "phase": 4,
+   "hours": 40,
+   "priority": "Must",
+   "deps": "P4-04, P4-05, P4-06",
+   "notes": "Program review required (course material, not reproduced here)",
+   "start": "2027-04-09",
+   "end": "2027-04-18",
+   "issueNumber": 34,
+   "issueUrl": null,
+   "externalDeps": [
+    "Herd serving (independent Herd project, D-PLAN.55)"
+   ],
+   "dateSemantics": "reference_window"
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M0",
+   "name": "Track and specialization approved",
+   "date": "2026-11-11",
+   "kind": "decision",
+   "accent": false,
+   "issueNumber": 39,
+   "notes": "Program approval of Track 5, the three-domain specialization and the submission mapping (D-PLAN.12/.14/.16/.18). Issue #39 closed 2026-11-20."
+  },
+  {
+   "id": "M1",
+   "name": "Gate 1: corpora chosen and licensed",
+   "date": "2026-11-22",
+   "kind": "gate",
+   "accent": false,
+   "issueNumber": 40,
+   "notes": "P1-05"
+  },
+  {
+   "id": "M2",
+   "name": "Gate 2: chunker parses all three domains",
+   "date": "2026-12-17",
+   "kind": "gate",
+   "accent": false,
+   "issueNumber": 41,
+   "notes": "P2-04"
+  },
+  {
+   "id": "L",
+   "name": "AI Accelerator bootcamp end",
+   "date": "2027-02-14",
+   "kind": "program",
+   "notes": "Flexible mini-course learning window; not an individual deadline or acceptance gate. Last live lecture is separately recorded as 2027-02-11."
+  },
+  {
+   "id": "M3",
+   "name": "Gate 3: HITL and audit working before domain projects",
+   "date": "2027-03-15",
+   "kind": "gate",
+   "accent": true,
+   "issueNumber": 42,
+   "notes": "P3-04 plus real standards/evaluation integration and all seven frozen core packages; SDD gate evidence controls acceptance"
+  },
+  {
+   "id": "M4",
+   "name": "Gate 4: three domain projects pass evals",
+   "date": "2027-04-09",
+   "kind": "gate",
+   "accent": false,
+   "issueNumber": 43,
+   "notes": "P4-04, P4-05, P4-06"
+  },
+  {
+   "id": "M5",
+   "name": "Capstone demo",
+   "date": "2027-04-20",
+   "kind": "deliverable",
+   "accent": false,
+   "issueNumber": 44,
+   "notes": "P5-03"
+  }
+ ],
+ "holiday": {
+  "start": "2026-12-21",
+  "end": "2027-01-03",
+  "label": "Holiday risk"
+ },
+ "adopted": "2026-11-14",
+ "referenceHours": 672,
+ "additionalScope": [
+  {
+   "name": "Reality capture and computer vision",
+   "hours": 220.0,
+   "status": "Unbooked"
+  },
+  {
+   "name": "AI-assisted design",
+   "hours": 192,
+   "status": "106 h booked 2027-05-05 to 2027-05-24"
+  },
+  {
+   "name": "Firm-wide AI implementation kit",
+   "hours": 96,
+   "status": "Unbooked"
+  },
+  {
+   "name": "Visualization, digital twins and XR",
+   "hours": 168.0,
+   "status": "Unbooked"
+  }
+ ]
+}</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const day = s => Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+  const fmt = s => { const d=new Date(s+'T00:00:00Z'); return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); };
+  const catVar = {'Track-required':'--track','Specialization':'--spec'};
+
+  const esc = value => String(value).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+
+  // stats
+  const planned = D.tasks.reduce((a,t)=>a+t.hours,0);
+  const avail = Math.round(D.hoursPerWeek/7*D.phases.reduce((a,p)=>a+p.days,0));
+  const must = D.tasks.filter(t=>t.priority==='Must').reduce((a,t)=>a+t.hours,0);
+  const cut = D.tasks.filter(t=>t.priority==='Cut-first').reduce((a,t)=>a+t.hours,0);
+  document.getElementById('stats').innerHTML = [
+    [planned,'hours planned'],[avail,'hours available'],[must,'hours Must'],[cut,'hours Cut-first']
+  ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  // geometry
+  const LEFT=320, RIGHT=24, TOP=76, ROW=26, MSROW=112, PAD=16;
+  const t0 = day(D.phases[0].start), t1 = day(D.phases[D.phases.length-1].end)+3;
+  const PX = 6.6; // px per day
+  const W = LEFT + (t1-t0)*PX + RIGHT;
+  const X = s => LEFT + (day(s)-t0)*PX;
+  const Xd = d => LEFT + (d-t0)*PX;
+  const H = TOP + MSROW + D.tasks.length*ROW + PAD;
+
+  const el=(n,a,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;};
+  const svg = el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Gantt of Track 5 deliverables across five phases with gates'});
+  svg.style.minWidth = W+'px';
+
+  // phase bands + labels
+  D.phases.forEach((p,i)=>{
+    const x=X(p.start), w=(day(p.end)-day(p.start)+1)*PX;
+    if(i%2===1) svg.appendChild(el('rect',{x,y:TOP-28,width:w,height:H-TOP+28,fill:css('--band')}));
+    svg.appendChild(el('line',{x1:x,x2:x,y1:TOP-28,y2:H,stroke:css('--line'),'stroke-width':1}));
+    svg.appendChild(el('text',{x:x+8,y:16,'font-size':13,'font-weight':600,fill:css('--fg')},`Phase ${p.n}`));
+    svg.appendChild(el('text',{x:x+8,y:31,'font-size':11,fill:css('--fg')},p.name));
+    svg.appendChild(el('text',{x:x+8,y:45,'font-size':10,fill:css('--muted')},`${fmt(p.start)} – ${fmt(p.end)}`));
+  });
+  // holiday band
+  const hs=X(D.holiday.start), hw=(day(D.holiday.end)-day(D.holiday.start)+1)*PX;
+  svg.appendChild(el('rect',{x:hs,y:TOP-28,width:hw,height:H-TOP+28,fill:css('--holiday'),opacity:.8}));
+  svg.appendChild(el('text',{x:hs+hw/2,y:TOP-20,'font-size':10,'text-anchor':'middle',fill:css('--fg-2')},D.holiday.label));
+  // week ticks
+  for(let d=t0; d<=t1; d+=7){
+    svg.appendChild(el('line',{x1:Xd(d),x2:Xd(d),y1:TOP-4,y2:H,stroke:css('--grid'),'stroke-width':1}));
+    const dt=new Date(d*864e5);
+    svg.appendChild(el('text',{x:Xd(d)+2,y:TOP-6,'font-size':9,fill:css('--muted')},dt.toLocaleDateString('en-US',{month:'numeric',day:'numeric',timeZone:'UTC'})));
+  }
+  svg.appendChild(el('line',{x1:LEFT,x2:W-RIGHT,y1:TOP,y2:TOP,stroke:css('--line'),'stroke-width':1}));
+
+  // milestones row
+  svg.appendChild(el('text',{x:12,y:TOP+MSROW/2+4,'font-size':12,'font-weight':600,fill:css('--fg')},'Milestones and gates'));
+  // Labels are placed greedily: four tiers clear of the diamond band, start- or end-anchored,
+  // taking the first slot that does not overlap an already placed label.
+  const TIERS=[-48,-30,22,40], GAP=12, MINX=160, MAXX=W-RIGHT;
+  const placed=TIERS.map(()=>[]);
+  const textW=(s,bold)=>s.length*6.3*(bold?1.08:1);
+  D.milestones.forEach(m=>{
+    const x=X(m.date)+PX/2, y=TOP+MSROW/2, c=m.accent?css('--accent'):css('--fg-2');
+    svg.appendChild(el('line',{x1:x,x2:x,y1:TOP,y2:H,stroke:c,'stroke-width':1,'stroke-dasharray':'3 4',opacity:.8}));
+    svg.appendChild(el('path',{d:`M${x} ${y-9}l9 9l-9 9l-9-9z`,fill:c}));
+    const txt=`${fmt(m.date)} · ${m.name}`, w=textW(txt,m.accent);
+    let slot=null;
+    for(let t=0;t<TIERS.length&&!slot;t++) for(const end of [false,true]){
+      const a=end?x-14-w:x+14, b=a+w;
+      if(a<MINX||b>MAXX) continue;
+      if(placed[t].some(([l,r])=>a<r+GAP&&b>l-GAP)) continue;
+      slot={t,end,a,b}; break;
+    }
+    if(!slot) slot={t:0,end:x+14+w>MAXX,a:0,b:0};
+    placed[slot.t].push([slot.a,slot.b]);
+    const label=el('text',{x:slot.end?x-14:x+14,y:y+4+TIERS[slot.t],'font-size':11,'font-weight':m.accent?600:400,fill:css('--fg')},txt);
+    if(slot.end) label.setAttribute('text-anchor','end');
+    svg.appendChild(label);
+  });
+  svg.appendChild(el('line',{x1:0,x2:W,y1:TOP+MSROW,y2:TOP+MSROW,stroke:css('--line'),'stroke-width':1}));
+
+  // task rows
+  const tip=document.getElementById('tip'), chart=document.getElementById('chart');
+  D.tasks.forEach((t,i)=>{
+    const y=TOP+MSROW+i*ROW, x=X(t.start), w=Math.max(PX,(day(t.end)-day(t.start)+1)*PX)-2;
+    const col=css(catVar[t.cat]);
+    const g=el('g',{tabindex:0,'aria-label':`${t.id} ${t.name}, ${t.hours} hours, ${fmt(t.start)} to ${fmt(t.end)}`});
+    g.appendChild(el('text',{x:12,y:y+ROW/2+4,'font-size':11,fill:css('--fg')},`${t.id}  ${t.name.length>44?t.name.slice(0,43)+'…':t.name}`));
+    const bar=el('rect',{x,y:y+5,width:w,height:ROW-10,rx:4,fill:col,'fill-opacity':t.priority==='Cut-first'?0.18:0.9,stroke:col,'stroke-width':t.priority==='Cut-first'?1.5:0,'stroke-dasharray':t.priority==='Cut-first'?'4 3':'none'});
+    g.appendChild(bar);
+    if(w>36) g.appendChild(el('text',{x:x+6,y:y+ROW/2+4,'font-size':10,'font-weight':500,fill:t.priority==='Cut-first'?css('--fg'):'#ffffff'},`${t.hours}h`));
+    // hover target bigger than the mark
+    const hit=el('rect',{x:0,y,width:W,height:ROW,fill:'transparent'});
+    g.insertBefore(hit,g.firstChild);
+    const show=(ev)=>{
+      tip.innerHTML=`<b>${esc(t.id)} · ${esc(t.name)}</b>GitHub issue #${t.issueNumber}<br>${t.hours} h · ${esc(t.cat)} · ${esc(t.priority)}<br>${fmt(t.start)} → ${fmt(t.end)}${t.deps?`<br><span class="k">after</span> ${esc(t.deps)}`:''}${t.externalDeps.length?`<br><span class="k">external</span> ${esc(t.externalDeps.join('; '))}`:''}${t.notes?`<br><span class="k">${esc(t.notes)}</span>`:''}`;
+      tip.style.opacity=1;
+      const r=chart.getBoundingClientRect();
+      const px=(ev&&ev.clientX?ev.clientX:r.left+x)-r.left+chart.scrollLeft, py=(ev&&ev.clientY?ev.clientY:r.top+y)-r.top;
+      tip.style.left=Math.min(px+14,chart.scrollWidth-330)+'px'; tip.style.top=(py+14)+'px';
+      bar.setAttribute('fill-opacity',1);
+    };
+    const hide=()=>{tip.style.opacity=0;bar.setAttribute('fill-opacity',t.priority==='Cut-first'?0.18:0.9);};
+    g.addEventListener('mousemove',show); g.addEventListener('mouseleave',hide);
+    g.addEventListener('focus',show); g.addEventListener('blur',hide);
+    svg.appendChild(g);
+  });
+
+  // today line
+  const today=new Date(); const td=Math.round(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/864e5);
+  if(td>=t0&&td<=t1){ svg.appendChild(el('line',{x1:Xd(td)+PX/2,x2:Xd(td)+PX/2,y1:TOP-28,y2:H,stroke:css('--today'),'stroke-width':1.5}));
+    svg.appendChild(el('text',{x:Xd(td)+PX/2+4,y:H-4,'font-size':10,fill:css('--fg')},'today')); }
+  chart.appendChild(svg);
+
+  // table view
+  const tv=document.getElementById('tableview');
+  tv.innerHTML=`<table><thead><tr><th>ID</th><th>Issue</th><th>Deliverable</th><th>Category</th><th>Phase</th><th>Hours</th><th>Priority</th><th>Start</th><th>End</th><th>Depends on</th></tr></thead><tbody>`+
+    D.tasks.map(t=>`<tr><td>${esc(t.id)}</td><td>${t.issueUrl?`<a href="${esc(t.issueUrl)}">#${t.issueNumber}</a>`:`#${t.issueNumber}`}</td><td>${esc(t.name)}</td><td>${esc(t.cat)}</td><td class="num">${t.phase}</td><td class="num">${t.hours}</td><td>${esc(t.priority)}</td><td>${esc(t.start)}</td><td>${esc(t.end)}</td><td>${esc([t.deps,...t.externalDeps.map(d=>'external: '+d)].filter(Boolean).join('; '))}</td></tr>`).join('')+
+    `</tbody></table><p class="note" style="margin-top:12px">Milestones: `+D.milestones.map(m=>`${esc(m.date)} ${esc(m.name)}`).join(' · ')+`</p>`;
+  const bC=document.getElementById('btnChart'), bT=document.getElementById('btnTable');
+  const setView=v=>{ chart.hidden=v!=='chart'; tv.hidden=v!=='table'; bC.setAttribute('aria-pressed',v==='chart'); bT.setAttribute('aria-pressed',v==='table'); try{localStorage.setItem('t5view',v)}catch(e){} };
+  bC.onclick=()=>setView('chart'); bT.onclick=()=>setView('table');
+  try{ const v=localStorage.getItem('t5view'); if(v) setView(v);}catch(e){}
+})();
+</script>
+
+</body></html>

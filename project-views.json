@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "visible_fields": ["Title", "Status", "Labels", "Parent issue", "Engineering hours", "Start", "End", "Sub-issues progress"],
+  "views": [
+    {"name": "AIA · Delivery plan", "layout": "TABLE_LAYOUT", "filter": "label:aia:baseline"},
+    {"name": "AIA · Current work", "layout": "BOARD_LAYOUT", "filter": "status:\"In Progress\",\"This phase\""},
+    {"name": "AIA · Shared platform", "layout": "TABLE_LAYOUT", "filter": "label:aia:shared-platform"},
+    {"name": "AIA · Domain projects", "layout": "TABLE_LAYOUT", "filter": "label:aia:gis,aia:aec,aia:ms"},
+    {"name": "AIA · Addenda", "layout": "TABLE_LAYOUT", "filter": "label:aia:addendum"},
+    {"name": "AIA · All milestones", "layout": "TABLE_LAYOUT", "filter": "label:aia:milestone"}
+  ]
+}

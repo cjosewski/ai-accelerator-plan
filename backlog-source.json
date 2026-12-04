@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "schedule": "project.json",
+  "components": [
+    {
+      "id": "SDD-05",
+      "path": "docs/sdd/SDD-05-corpora-licensing.md",
+      "workstream": "Shared platform",
+      "parent_deliverable": "P1-05",
+      "prerequisites": "Complete the environment setup and source/license decisions required by the selected corpora. Gate 1 evidence precedes consumers; fine-tune pool and generated-fixture contracts retain their named later dependencies."
+    },
+    {
+      "id": "SDD-06",
+      "path": "docs/sdd/SDD-06-engineering-chunker.md",
+      "workstream": "Shared platform",
+      "parent_deliverable": "P2-04",
+      "prerequisites": "Use exclusion-checked corpora and qualified native format dependencies. Freeze format fixtures before Gate 2 evidence. New core-touching feature work follows the shared-core freeze/revalidation policy."
+    },
+    {
+      "id": "SDD-07",
+      "path": "docs/sdd/SDD-07-retrieval-core.md",
+      "workstream": "Shared platform",
+      "parent_deliverable": "P2-05",
+      "prerequisites": "Use the corpus and chunker contracts in SDD-05/06. Build retrieval/index evidence before domain consumers; the MP3 and MP4 course assignments remain separate."
+    },
+    {
+      "id": "SDD-08",
+      "path": "docs/sdd/SDD-08-standards-check.md",
+      "workstream": "Shared platform",
+      "parent_deliverable": "P3-04",
+      "prerequisites": "Implement the actual checker used by the gateway and PR bot. Preserve SDD-00 shared numeric/rule contracts; checker, gateway and eval integration precede Gate 3."
+    },
+    {
+      "id": "SDD-09",
+      "path": "docs/sdd/SDD-09-eval-harness.md",
+      "workstream": "Shared platform",
+      "parent_deliverable": "P3-05",
+      "prerequisites": "Honor SDD-12 MS-2 shared numeric/statistical helpers and the standards/sandbox contracts. Stage-2 rehearsal is distinct from final Gate 4; final review requires all three domain confirmation runs."
+    },
+    {
+      "id": "SDD-10",
+      "path": "docs/sdd/SDD-10-governance-gateway.md",
+      "workstream": "Shared platform",
+      "parent_deliverable": "P3-04",
+      "prerequisites": "Integrate real standards and eval components. Gate 3 approval/audit proof and domain integration precede the final shared-core freeze; no later feature bypasses the planned revalidation rule."
+    },
+    {
+      "id": "SDD-11",
+      "path": "docs/sdd/SDD-11-werd-client.md",
+      "workstream": "Werd",
+      "parent_deliverable": "P5-02",
+      "prerequisites": "Qualified gateway browser/auth support and the approval protocol precede browser clients. Werd remains Full/Extended and cannot replace required CLI/Core approval evidence."
+    },
+    {
+      "id": "SDD-12",
+      "path": "docs/sdd/SDD-12-finetuning.md",
+      "workstream": "Fine-tuning",
+      "parent_deliverable": "P3-02",
+      "prerequisites": "Keep the course's Mini Project 5 separate from the FIM/general-LLM experiment. Shared numeric helpers land before the eval rehearsal/freeze; selected corpora and serving/export prerequisites require their own evidence.",
+      "parent_overrides": {
+        "MS-4": "P3-03"
+      },
+      "related_deliverables": {
+        "MS-2": [
+          "P3-05"
+        ]
+      }
+    },
+    {
+      "id": "SDD-13",
+      "path": "docs/sdd/SDD-13-repo-qa-gis.md",
+      "workstream": "GIS",
+      "parent_deliverable": "P4-04",
+      "prerequisites": "Gate 3 and the seven-package core freeze precede domain execution. Freeze the GIS gate suites before graph construction/tuning and retain comparable baseline/system/confirmation evidence. Gate 3 issue #42 must have accepted evidence before domain execution.",
+      "related_deliverables": {
+        "MS-1": [
+          "M3",
+          "P3-08"
+        ]
+      }
+    },
+    {
+      "id": "SDD-14",
+      "path": "docs/sdd/SDD-14-pr-review-bot-aec.md",
+      "workstream": "AEC",
+      "parent_deliverable": "P4-05",
+      "prerequisites": "Gate 3 and the seven-package core freeze precede domain execution. Freeze the AEC gate set before tuning; real standards and governed posting must pass their source acceptance. Gate 3 issue #42 must have accepted evidence before domain execution.",
+      "related_deliverables": {
+        "MS-1": [
+          "M3",
+          "P3-08"
+        ]
+      }
+    },
+    {
+      "id": "SDD-15",
+      "path": "docs/sdd/SDD-15-test-generator-ms.md",
+      "workstream": "M&S",
+      "parent_deliverable": "P4-06",
+      "prerequisites": "Gate 3 and the seven-package core freeze precede domain execution. Freeze the M&S gate set before tuning; generated policy fixtures and SFT comparison retain their distinct source obligations. Gate 3 issue #42 must have accepted evidence before domain execution.",
+      "related_deliverables": {
+        "MS-1": [
+          "M3",
+          "P3-08"
+        ]
+      }
+    },
+    {
+      "id": "SDD-16",
+      "path": "docs/sdd/SDD-16-capstone.md",
+      "workstream": "Capstone",
+      "parent_deliverable": "P5-03",
+      "prerequisites": "Use accepted domain Gate 4 evidence and qualified serving prerequisites. The local Core path is distinct from selected Full rented-node, multi-model and browser segments."
+    }
+  ],
+  "addenda": [
+    {
+      "path": "docs/plan/aec-addendum-hours.json",
+      "workstream": "Reality capture",
+      "milestone_anchor": "8-incremental-milestones-and-estimates",
+      "acceptance_anchor": "6-data-evaluation-and-acceptance"
+    },
+    {
+      "path": "docs/plan/ai-assisted-design-hours.json",
+      "workstream": "AI-assisted design",
+      "milestone_anchor": "7-work-breakdown-and-estimates",
+      "acceptance_anchor": "5-validation-and-definition-of-done"
+    },
+    {
+      "path": "docs/plan/ai-implementation-program-hours.json",
+      "workstream": "AI implementation",
+      "milestone_anchor": "8-reusable-kit-production-estimate-and-acceptance",
+      "acceptance_anchor": "8-reusable-kit-production-estimate-and-acceptance"
+    },
+    {
+      "path": "docs/plan/visualization-twins-xr-hours.json",
+      "workstream": "Visualization/XR",
+      "milestone_anchor": "7-implementation-sequence-and-estimate",
+      "acceptance_anchor": "5-acceptance-evidence"
+    }
+  ],
+  "environment": {
+    "path": "docs/sdd/SDD-00-system-architecture.md",
+    "parent_deliverable": "P1-01",
+    "keys": [
+      "GAP-00.5",
+      "GAP-00.6"
+    ]
+  },
+  "dependency_edges": {
+    "SDD-09:MS-1": [
+      "SDD-12:MS-2",
+      "SDD-07:MS-1"
+    ],
+    "SDD-09:MS-2": [
+      "SDD-12:MS-2"
+    ],
+    "SDD-09:MS-3": [
+      "ENV:GAP-00.5"
+    ],
+    "SDD-10:MS-1": [
+      "SDD-07:MS-1"
+    ],
+    "SDD-13:MS-1": [
+      "SDD-10:MS-6",
+      "SDD-09:MS-6"
+    ],
+    "SDD-14:MS-1": [
+      "SDD-10:MS-6",
+      "SDD-09:MS-6"
+    ],
+    "SDD-15:MS-1": [
+      "SDD-10:MS-6",
+      "SDD-09:MS-6",
+      "SDD-12:MS-3"
+    ],
+    "SDD-15:MS-3": [
+      "SDD-07:MS-3"
+    ],
+    "SDD-15:MS-6": [
+      "SDD-12:MS-1",
+      "SDD-05:MS-6"
+    ],
+    "SDD-09:MS-13": [
+      "SDD-13:MS-4",
+      "SDD-14:MS-4",
+      "SDD-15:MS-4"
+    ],
+    "SDD-16:MS-1": [
+      "SDD-09:MS-13"
+    ]
+  },
+  "external_prerequisites": {
+    "SDD-10:MS-4": [
+      {
+        "reference": "Herd keyed local serving path",
+        "owner": "Independent Herd project (D-PLAN.55); outside this backlog",
+        "status": "satisfied",
+        "evidence": "Herd interface accepted November 7, 2026; closed historical issue #2. Its acceptance records are maintained outside this repository by the separate Herd project.",
+        "basis": "SDD-10 local route proof consumes Herd's accepted keyed serving path."
+      }
+    ]
+  },
+  "policy": {
+    "dates": "Only project.json owns reference dates. Child milestones and addenda receive no dates until separately planned. Historical R40 dates in source prose are not active scheduling.",
+    "accounting": "Engineering inventory is not remaining effort. Parent reference allowances, child estimates and addendum rollups must not be summed together. Accepted estimates are not actual effort.",
+    "external": "Prerequisites owned outside this backlog (the independent Herd project, D-PLAN.55) are listed as external text with their recorded status. They are never native dependency links and create no issues."
+  },
+  "dependency_provenance": {
+    "SDD-09:MS-1": "SDD-09 work breakdown and shared contracts consume SDD-12 MS-2 numeric helpers and SDD-07 MS-1 contracts.",
+    "SDD-09:MS-2": "SDD-09 scoring/statistics consumes SDD-12 MS-2 equality/FIM/bootstrap helpers.",
+    "SDD-09:MS-3": "SDD-09 sandbox requires the qualified Docker/WSL plumbing in SDD-00 GAP-00.5.",
+    "SDD-10:MS-1": "SDD-10 §5 stage-1 sequencing consumes SDD-07 MS-1 contract models.",
+    "SDD-13:MS-1": "SDD-13 and SDD-00 freeze policy: Gate 3 and final shared-core freeze precede domain execution; SDD-10 MS-6 and SDD-09 MS-6 provide the package evidence.",
+    "SDD-14:MS-1": "SDD-14 and SDD-00 freeze policy: Gate 3 and final shared-core freeze precede domain execution; SDD-10 MS-6 and SDD-09 MS-6 provide the package evidence.",
+    "SDD-15:MS-1": "SDD-15 §5 sequencing additionally consumes SDD-12 MS-3 exported base/serving evidence; Gate 3/final freeze remains required.",
+    "SDD-15:MS-3": "SDD-15 full loop consumes SDD-07 MS-3 retrieval/code.search.",
+    "SDD-15:MS-6": "SDD-15 SFT path consumes SDD-12 MS-1 harness and SDD-05 MS-6 exclusion-checked pool.",
+    "SDD-09:MS-13": "SDD-09 final Gate 4 review follows all three domain MS-4 gate evidence packages, rather than numerical milestone order.",
+    "SDD-16:MS-1": "SDD-16 integration follows all-domain Gate 4 acceptance; no mandatory vLLM/Werd dependency is imposed on the local Core path."
+  }
+}

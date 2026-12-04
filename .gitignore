@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+reports/
+.env
+.env.*
+node_modules/
+# Raw workstation evidence and local artifacts never belong in this repository.
+artifacts/
+
+# Agent-tool state (oh-my-claudecode, omx)
+.omc/
+.omx/
+
+# The original proposal and its deck source are not part of this repository (December 3).
+docs/proposal/
+tools/proposal/

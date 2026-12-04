@@ -1,0 +1,127 @@
+{
+  "id": "ADDENDUM-02",
+  "source_document": "ADDENDUM-02-ai-assisted-design.md",
+  "status": "included_scope_proposed_implementation_unbooked",
+  "scheduled": false,
+  "reference_workbook_deliverables": [],
+  "estimate_basis": "Bounded authoring and analysis pilots on qualified existing host/bridge/API versions, controlled prepared fixtures and delivered baseline gateway; includes one bounded geometry/mesh-to-solver adapter; excludes native app procurement, bridge rewrites, conditional baseline Full/Extended prerequisites and shared-core regression reruns.",
+  "hours": {
+    "Common and concept": 54.0,
+    "Native AEC": 52.0,
+    "Mechanical and analysis": 48,
+    "Integration and evidence": 38.0
+  },
+  "total_hours": 192,
+  "milestones": [
+    {
+      "id": "DES-00",
+      "stage": "Common and concept",
+      "deliverable": "Qualify exact hosts/bridge/runtime/tool schemas, rights and execution profiles; small native edit/rebuild/rollback and solver smoke tests; draft acceptance profile",
+      "hours": 12.0,
+      "depends_on": [],
+      "prerequisites": "Installed applications/entitlements; reviewed source fixtures"
+    },
+    {
+      "id": "DES-01",
+      "stage": "Common and concept",
+      "deliverable": "Design-intent, recipe, revision/delta/analysis records; synthetic fixtures, dimensions/frames and frozen acceptance profiles",
+      "hours": 10.0,
+      "depends_on": [
+        "DES-00"
+      ],
+      "prerequisites": "DES-00"
+    },
+    {
+      "id": "DES-02",
+      "stage": "Common and concept",
+      "deliverable": "First-party outbound bridge integration: scoped typed calls, proposal binding, document serialization, attempts and basic recovery",
+      "hours": 20.0,
+      "depends_on": [
+        "DES-01"
+      ],
+      "prerequisites": "SDD-10 Core plus the selected route's conditional Full/Extended prerequisites in addendum section 4.2"
+    },
+    {
+      "id": "DES-03",
+      "stage": "Common and concept",
+      "deliverable": "Blender complete small-building/site concept, parameter revision, candidate comparison and retained native scene",
+      "hours": 12.0,
+      "depends_on": [
+        "DES-02"
+      ],
+      "prerequisites": "DES-02"
+    },
+    {
+      "id": "DES-04",
+      "stage": "Native AEC",
+      "deliverable": "Small native Revit building recipe/adapter, semantic parameters, selected schedule/views, revision and recovery checks",
+      "hours": 24.0,
+      "depends_on": [
+        "DES-03"
+      ],
+      "prerequisites": "DES-03; qualified Revit bridge/API context"
+    },
+    {
+      "id": "DES-05",
+      "stage": "Native AEC",
+      "deliverable": "Controlled civil site/short-road recipe, native alignment/profile/corridor/surface, tie-ins and checked outputs",
+      "hours": 28.0,
+      "depends_on": [
+        "DES-02"
+      ],
+      "prerequisites": "DES-02; qualified native civil operations and terrain fixture"
+    },
+    {
+      "id": "DES-06",
+      "stage": "Mechanical and analysis",
+      "deliverable": "Parametric part/assembly recipe, native constraints, BOM, motion/clearance and editable iteration",
+      "hours": 20.0,
+      "depends_on": [
+        "DES-02"
+      ],
+      "prerequisites": "DES-02; qualified mechanical backend"
+    },
+    {
+      "id": "DES-07",
+      "stage": "Mechanical and analysis",
+      "deliverable": "Bounded geometry/mesh/deck/results adapter, analytic benchmark/refinement, complete load-path/design-allowable checks and one design-variable iteration",
+      "hours": 28,
+      "depends_on": [
+        "DES-06"
+      ],
+      "prerequisites": "DES-06; qualified mesher/solver and permitted execution profile"
+    },
+    {
+      "id": "DES-08",
+      "stage": "Integration and evidence",
+      "deliverable": "Cross-discipline revision/frame/evidence references and a bounded capture-to-design handoff",
+      "hours": 12.0,
+      "depends_on": [
+        "DES-04",
+        "DES-05",
+        "DES-07"
+      ],
+      "prerequisites": "DES-04, DES-05, DES-07; Addendum 01 artifacts if real capture is selected"
+    },
+    {
+      "id": "DES-09",
+      "stage": "Integration and evidence",
+      "deliverable": "Frozen acceptance suite, negative/stale-state/interrupted-operation cases and semantic export/rebuild evidence",
+      "hours": 18.0,
+      "depends_on": [
+        "DES-08"
+      ],
+      "prerequisites": "DES-08"
+    },
+    {
+      "id": "DES-10",
+      "stage": "Integration and evidence",
+      "deliverable": "Reproducible native-model demonstrations, capability matrix, limitations and implementation handoff",
+      "hours": 8.0,
+      "depends_on": [
+        "DES-09"
+      ],
+      "prerequisites": "DES-09"
+    }
+  ]
+}

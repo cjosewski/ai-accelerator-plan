@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "project.json",
+      "sha256": "15ab05d8ca5ec5bf5130e22ceaec87d0b0f82bfca5df4f99924fd44ed834e9c6"
+    },
+    {
+      "path": "tools/generate_parent_issues.py",
+      "sha256": "d811080121b556a1f5f61500d8cd6297c5453c8ba21a047246850a4466ac8882"
+    },
+    {
+      "path": "docs/progress/P1-01.md",
+      "sha256": "3b95f96418ecfd3b22e4042608417a4e44ee5c260dd2e388e1e1d0555bc552cf"
+    }
+  ],
+  "items": [
+    {
+      "key": "P1-01",
+      "kind": "baseline",
+      "title": "P1-01 · Bootcamp mini-courses, block 1",
+      "body": "## Execution context — P1-01\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Flexible learning window:** 2026-11-02 → 2027-02-14.\nThese are AI Accelerator bootcamp mini-courses, not standalone full courses. The bootcamp ends 2027-02-14; the window is not a hard individual deadline. Mini-projects and their acceptance remain separate.\n**Reference allowance:** 20 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Mini-courses 1–8 scope](docs/progress/P1-01.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 1
+    },
+    {
+      "key": "P1-03",
+      "kind": "baseline",
+      "title": "P1-03 · Mini Project 1",
+      "body": "## Execution context — P1-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-13 → 2026-11-29.\n**Reference allowance:** 26 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 4
+    },
+    {
+      "key": "P1-04",
+      "kind": "baseline",
+      "title": "P1-04 · Mini Project 2",
+      "body": "## Execution context — P1-04\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-30 → 2026-12-06.\n**Reference allowance:** 22 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 5
+    },
+    {
+      "key": "P1-05",
+      "kind": "baseline",
+      "title": "P1-05 · Open corpora plus code-task datasets",
+      "body": "## Execution context — P1-05\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-19 → 2026-12-03.\n**Reference allowance:** 22 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-05](docs/sdd/SDD-05-corpora-licensing.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "shared-platform",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:shared-platform"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 6
+    },
+    {
+      "key": "P1-06",
+      "kind": "baseline",
+      "title": "P1-06 · Portfolio site: scaffold and deploy",
+      "body": "## Execution context — P1-06\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-28 → 2026-11-30.\n**Reference allowance:** 8 h · **Priority:** Should.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 8
+    },
+    {
+      "key": "P2-01",
+      "kind": "baseline",
+      "title": "P2-01 · Bootcamp mini-courses, block 2",
+      "body": "## Execution context — P2-01\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Flexible learning window:** 2026-12-03 → 2027-02-14.\nThese are AI Accelerator bootcamp mini-courses, not standalone full courses. The bootcamp ends 2027-02-14; the window is not a hard individual deadline. Mini-projects and their acceptance remain separate.\n**Reference allowance:** 12 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 9
+    },
+    {
+      "key": "P2-02",
+      "kind": "baseline",
+      "title": "P2-02 · Mini Project 3",
+      "body": "## Execution context — P2-02\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-05 → 2026-12-09.\n**Reference allowance:** 20 h · **Priority:** Must.\n**Reference prerequisites:** P2-01 / #9\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 10
+    },
+    {
+      "key": "P2-03",
+      "kind": "baseline",
+      "title": "P2-03 · Mini Project 4",
+      "body": "## Execution context — P2-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-19 → 2026-12-27.\n**Reference allowance:** 24 h · **Priority:** Must.\n**Reference prerequisites:** P2-01 / #9\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 11
+    },
+    {
+      "key": "P2-04",
+      "kind": "baseline",
+      "title": "P2-04 · Engineering-aware chunker v1: Tree-sitter + GeoPackage, IFC, Unity YAML, ShaderLab",
+      "body": "## Execution context — P2-04\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-09 → 2026-12-17.\n**Reference allowance:** 30 h · **Priority:** Must.\n**Reference prerequisites:** P1-05 / #6\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-06](docs/sdd/SDD-06-engineering-chunker.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "shared-platform",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:shared-platform"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 12
+    },
+    {
+      "key": "P2-05",
+      "kind": "baseline",
+      "title": "P2-05 · Repository-scale RAG on the GIS corpus, with dependency-graph embeddings",
+      "body": "## Execution context — P2-05\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-27 → 2027-01-05.\n**Reference allowance:** 22 h · **Priority:** Must.\n**Reference prerequisites:** P2-04 / #12\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-07](docs/sdd/SDD-07-retrieval-core.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "shared-platform",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:shared-platform"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 13
+    },
+    {
+      "key": "P2-06",
+      "kind": "baseline",
+      "title": "P2-06 · Open-source contribution accepted upstream",
+      "body": "## Execution context — P2-06\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-17 → 2027-01-30.\n**Reference allowance:** 16 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 35
+    },
+    {
+      "key": "P2-07",
+      "kind": "baseline",
+      "title": "P2-07 · Engineering blog: synthetic data and LLM-judge evaluation (MP1–MP2 write-up)",
+      "body": "## Execution context — P2-07\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-07 → 2026-12-08.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** P1-04 / #5\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 37
+    },
+    {
+      "key": "P3-01",
+      "kind": "baseline",
+      "title": "P3-01 · Bootcamp mini-courses, block 3",
+      "body": "## Execution context — P3-01\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Flexible learning window:** 2027-01-05 → 2027-02-14.\nThese are AI Accelerator bootcamp mini-courses, not standalone full courses. The bootcamp ends 2027-02-14; the window is not a hard individual deadline. Mini-projects and their acceptance remain separate.\n**Reference allowance:** 12 h · **Priority:** Must.\n**Reference prerequisites:** P2-01 / #9\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 16
+    },
+    {
+      "key": "P3-02",
+      "kind": "baseline",
+      "title": "P3-02 · FIM fine-tune of a code LLM on engineering code (LoRA)",
+      "body": "## Execution context — P3-02\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-08 → 2027-04-26.\n**Reference allowance:** 24 h · **Priority:** Must.\n**Reference prerequisites:** P3-01 / #16\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-12](docs/sdd/SDD-12-finetuning.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "fine-tuning",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:fine-tuning"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 17
+    },
+    {
+      "key": "P3-03",
+      "kind": "baseline",
+      "title": "P3-03 · Mini Project 5",
+      "body": "## Execution context — P3-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-10 → 2027-01-13.\n**Reference allowance:** 18 h · **Priority:** Must.\n**Reference prerequisites:** P3-01 / #16\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-12](docs/sdd/SDD-12-finetuning.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "fine-tuning",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:fine-tuning"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 46
+    },
+    {
+      "key": "P3-04",
+      "kind": "baseline",
+      "title": "P3-04 · Governance gateway skeleton: LangGraph, audit log, HITL gates, routing policy",
+      "body": "## Execution context — P3-04\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-25 → 2027-03-13.\n**Reference allowance:** 30 h · **Priority:** Must.\n**Reference prerequisites:** P2-04 / #12\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-08](docs/sdd/SDD-08-standards-check.md)\n- [SDD-10](docs/sdd/SDD-10-governance-gateway.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "shared-platform",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:shared-platform"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 18
+    },
+    {
+      "key": "P3-05",
+      "kind": "baseline",
+      "title": "P3-05 · Eval harness: numerical drift counts as failure",
+      "body": "## Execution context — P3-05\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-15 → 2027-04-07.\n**Reference allowance:** 16 h · **Priority:** Must.\n**Reference prerequisites:** P2-04 / #12\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-09](docs/sdd/SDD-09-eval-harness.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "shared-platform",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:shared-platform"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 20
+    },
+    {
+      "key": "P3-06",
+      "kind": "baseline",
+      "title": "P3-06 · Standard code benchmarks and loop efficiency",
+      "body": "## Execution context — P3-06\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-04-20 → 2027-04-24.\n**Reference allowance:** 18 h · **Priority:** Must.\n**Reference prerequisites:** P3-05 / #20\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 47
+    },
+    {
+      "key": "P3-07",
+      "kind": "baseline",
+      "title": "P3-07 · Research-paper blog: a coding-agent paper simplified",
+      "body": "## Execution context — P3-07\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-07 → 2027-02-09.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 22
+    },
+    {
+      "key": "P3-08",
+      "kind": "baseline",
+      "title": "P3-08 · General prerequisite (not applicable)",
+      "body": "## Execution context — P3-08\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-09 → 2026-11-09.\n**Reference allowance:** 30 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Not applicable: owner correction, November 20 (D-PLAN.15).\n- No submission is required; the 30 h allowance is released and the row is retained for identity only.\n- No other deliverable is counted as a substitute.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 3
+    },
+    {
+      "key": "P3-09",
+      "kind": "baseline",
+      "title": "P3-09 · Research-paper blog: a retrieval/RAG paper simplified (after MP3–MP4)",
+      "body": "## Execution context — P3-09\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-28 → 2026-12-30.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** P2-02 / #10\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 280
+    },
+    {
+      "key": "P3-10",
+      "kind": "baseline",
+      "title": "P3-10 · Research-paper blog: a fine-tuning paper simplified (after MP5)",
+      "body": "## Execution context — P3-10\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-14 → 2027-01-15.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** P3-03 / #46\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 281
+    },
+    {
+      "key": "P3-11",
+      "kind": "baseline",
+      "title": "P3-11 · Engineering blog: multi-agent engineering review in practice (MP6–MP7 write-up)",
+      "body": "## Execution context — P3-11\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-26 → 2027-01-27.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** P4-03 / #25\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 282
+    },
+    {
+      "key": "P4-01",
+      "kind": "baseline",
+      "title": "P4-01 · Bootcamp mini-courses, block 4",
+      "body": "## Execution context — P4-01\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Flexible learning window:** 2027-01-13 → 2027-02-14.\nThese are AI Accelerator bootcamp mini-courses, not standalone full courses. The bootcamp ends 2027-02-14; the window is not a hard individual deadline. Mini-projects and their acceptance remain separate.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** P3-01 / #16\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 23
+    },
+    {
+      "key": "P4-02",
+      "kind": "baseline",
+      "title": "P4-02 · Mini Project 6",
+      "body": "## Execution context — P4-02\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-14 → 2027-01-20.\n**Reference allowance:** 30 h · **Priority:** Must.\n**Reference prerequisites:** P4-01 / #23\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 24
+    },
+    {
+      "key": "P4-03",
+      "kind": "baseline",
+      "title": "P4-03 · Mini Project 7",
+      "body": "## Execution context — P4-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-01-20 → 2027-01-25.\n**Reference allowance:** 24 h · **Priority:** Must.\n**Reference prerequisites:** P4-01 / #23\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 25
+    },
+    {
+      "key": "P4-04",
+      "kind": "baseline",
+      "title": "P4-04 · Domain project (GIS corpus)",
+      "body": "## Execution context — P4-04\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-03-15 → 2027-03-23.\n**Reference allowance:** 20 h · **Priority:** Must.\n**Reference prerequisites:** P2-05 / #13, P3-04 / #18, P3-08 / #3\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-13](docs/sdd/SDD-13-repo-qa-gis.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "gis",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:gis"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 26
+    },
+    {
+      "key": "P4-05",
+      "kind": "baseline",
+      "title": "P4-05 · Domain project (AEC corpus) with standards-compliance subagent",
+      "body": "## Execution context — P4-05\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-03-23 → 2027-03-31.\n**Reference allowance:** 20 h · **Priority:** Must.\n**Reference prerequisites:** P3-04 / #18, P3-08 / #3\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-14](docs/sdd/SDD-14-pr-review-bot-aec.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "aec",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:aec"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 27
+    },
+    {
+      "key": "P4-06",
+      "kind": "baseline",
+      "title": "P4-06 · Domain project (M&S corpus)",
+      "body": "## Execution context — P4-06\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-03-31 → 2027-04-07.\n**Reference allowance:** 30 h · **Priority:** Must.\n**Reference prerequisites:** P3-02 / #17, P3-05 / #20, P3-08 / #3\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-15](docs/sdd/SDD-15-test-generator-ms.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "ms",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:ms"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 28
+    },
+    {
+      "key": "P4-07",
+      "kind": "baseline",
+      "title": "P4-07 · Bootcamp mini-courses, block 5",
+      "body": "## Execution context — P4-07\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Flexible learning window:** 2027-01-30 → 2027-02-14.\nThese are AI Accelerator bootcamp mini-courses, not standalone full courses. The bootcamp ends 2027-02-14; the window is not a hard individual deadline. Mini-projects and their acceptance remain separate.\n**Reference allowance:** 12 h · **Priority:** Must.\n**Reference prerequisites:** P4-01 / #23\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 30
+    },
+    {
+      "key": "P4-08",
+      "kind": "baseline",
+      "title": "P4-08 · Mini Project 8",
+      "body": "## Execution context — P4-08\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-02 → 2027-02-07.\n**Reference allowance:** 26 h · **Priority:** Must.\n**Reference prerequisites:** P4-07 / #30\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 31
+    },
+    {
+      "key": "P4-09",
+      "kind": "baseline",
+      "title": "P4-09 · Engineering blog for engineering-firm decision-makers (persona-specific)",
+      "body": "## Execution context — P4-09\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-09 → 2027-02-10.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 29
+    },
+    {
+      "key": "P4-10",
+      "kind": "baseline",
+      "title": "P4-10 · Engineering blog for a general audience",
+      "body": "## Execution context — P4-10\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-10 → 2027-02-12.\n**Reference allowance:** 8 h · **Priority:** Must.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 36
+    },
+    {
+      "key": "P4-11",
+      "kind": "baseline",
+      "title": "P4-11 · Portfolio outputs",
+      "body": "## Execution context — P4-11\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-12 → 2027-02-13.\n**Reference allowance:** 6 h · **Priority:** Must.\n**Reference prerequisites:** P4-07 / #30\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 38
+    },
+    {
+      "key": "P4-12",
+      "kind": "baseline",
+      "title": "P4-12 · Portfolio milestones",
+      "body": "## Execution context — P4-12\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-02-13 → 2027-02-15.\n**Reference allowance:** 10 h · **Priority:** Must.\n**Reference prerequisites:** P4-11 / #38\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 48
+    },
+    {
+      "key": "P5-02",
+      "kind": "baseline",
+      "title": "P5-02 · Werd: thin client over the gateway API (chat + approval surface)",
+      "body": "## Execution context — P5-02\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-04-26 → 2027-05-05.\n**Reference allowance:** 20 h · **Priority:** Cut-first.\n**Reference prerequisites:** P3-04 / #18\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-11](docs/sdd/SDD-11-werd-client.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "werd",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:werd"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 21
+    },
+    {
+      "key": "P5-03",
+      "kind": "baseline",
+      "title": "P5-03 · Capstone integration, evals, docs and demo video on a rented 4-8 GPU node",
+      "body": "## Execution context — P5-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-04-09 → 2027-04-18.\n**Reference allowance:** 40 h · **Priority:** Must.\n**Reference prerequisites:** P4-04 / #26, P4-05 / #27, P4-06 / #28\n**External prerequisites (outside this reference):** Herd serving (independent Herd project, D-PLAN.55).\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-16](docs/sdd/SDD-16-capstone.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "capstone",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:capstone"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 34
+    },
+    {
+      "key": "M0",
+      "kind": "baseline",
+      "title": "M0 · Track and specialization approved",
+      "body": "## Execution context — M0\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-11 → 2026-11-11.\n**Reference prerequisites:** No separate prerequisite is assigned in the reference registry.\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 39
+    },
+    {
+      "key": "M1",
+      "kind": "baseline",
+      "title": "M1 · Gate 1: corpora chosen and licensed",
+      "body": "## Execution context — M1\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-22 → 2026-11-22.\n**Reference prerequisites:** P1-05 / #6\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-00](docs/sdd/SDD-00-system-architecture.md)\n- [SDD-05](docs/sdd/SDD-05-corpora-licensing.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 40
+    },
+    {
+      "key": "M2",
+      "kind": "baseline",
+      "title": "M2 · Gate 2: chunker parses all three domains",
+      "body": "## Execution context — M2\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-12-17 → 2026-12-17.\n**Reference prerequisites:** P2-04 / #12\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-00](docs/sdd/SDD-00-system-architecture.md)\n- [SDD-06](docs/sdd/SDD-06-engineering-chunker.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 41
+    },
+    {
+      "key": "M3",
+      "kind": "baseline",
+      "title": "M3 · Gate 3: HITL and audit working before domain projects",
+      "body": "## Execution context — M3\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-03-15 → 2027-03-15.\n**Reference prerequisites:** P3-04 / #18\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-00](docs/sdd/SDD-00-system-architecture.md)\n- [SDD-07](docs/sdd/SDD-07-retrieval-core.md)\n- [SDD-08](docs/sdd/SDD-08-standards-check.md)\n- [SDD-09](docs/sdd/SDD-09-eval-harness.md)\n- [SDD-10](docs/sdd/SDD-10-governance-gateway.md)\n- [SDD-12](docs/sdd/SDD-12-finetuning.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 42
+    },
+    {
+      "key": "M4",
+      "kind": "baseline",
+      "title": "M4 · Gate 4: three domain projects pass evals",
+      "body": "## Execution context — M4\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-04-09 → 2027-04-09.\n**Reference prerequisites:** P4-04 / #26, P4-05 / #27, P4-06 / #28\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-00](docs/sdd/SDD-00-system-architecture.md)\n- [SDD-13](docs/sdd/SDD-13-repo-qa-gis.md)\n- [SDD-14](docs/sdd/SDD-14-pr-review-bot-aec.md)\n- [SDD-15](docs/sdd/SDD-15-test-generator-ms.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "course",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:course"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 43
+    },
+    {
+      "key": "M5",
+      "kind": "baseline",
+      "title": "M5 · Capstone demo",
+      "body": "## Execution context — M5\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2027-04-20 → 2027-04-20.\n**Reference prerequisites:** P5-03 / #34\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification, its gate or milestone section and recorded owner decisions.\n\n### Work packages\n\nUse the linked sub-issues for milestone execution and their exact pass criteria. Their engineering estimates are separate from the reference allowance above; do not sum parent allowances and child estimates as a single budget.\nCore/Full/Extended scope stays explicit. Unscheduled child milestones and addenda do not inherit the parent's dates automatically. Existing completion claims require their recorded evidence.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- [SDD-16](docs/sdd/SDD-16-capstone.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "parent": null,
+      "dependencies": [],
+      "engineering_hours": null,
+      "tier": "Coordination",
+      "workstream": "capstone",
+      "labels": [
+        "aia:baseline",
+        "aia:deliverable",
+        "aia:capstone"
+      ],
+      "disposition": "existing",
+      "existing_issue_number": 44
+    }
+  ]
+}

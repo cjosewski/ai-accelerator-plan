@@ -1,0 +1,88 @@
+{
+  "id": "ADDENDUM-04",
+  "source_document": "ADDENDUM-04-visualization-digital-twins-xr.md",
+  "status": "included_scope_proposed_implementation_unbooked",
+  "scheduled": false,
+  "reference_workbook_deliverables": [],
+  "estimate_basis": "Unmeasured attended effort for one permitted synthetic building/equipment asset, existing qualified engine/import profile, desktop plus one PCVR headset, qualified existing inference endpoint and supplied text fixtures, operator-run production and read-only synthetic state replay. Includes bounded asset/entity and replay adapters. Excludes source BIM/capture creation, native automation, missing baseline gateway/auth/jobs, live connectors, production deployment and shared-core regression reruns.",
+  "hours": {
+    "Foundation": 20.0,
+    "Visualization": 24.0,
+    "Interactive and XR": 48.0,
+    "Twin replay": 40.0,
+    "Integration and handoff": 36.0
+  },
+  "total_hours": 168.0,
+  "milestones": [
+    {
+      "id": "VTX-00",
+      "stage": "Foundation",
+      "deliverable": "Host/engine/device/model-endpoint qualification, source rights, asset/entity/frame/export manifest, known-dimension tests and frozen acceptance profile",
+      "hours": 20.0,
+      "depends_on": [],
+      "prerequisites": "Usable permitted source fixture; existing engine, inference endpoint and PCVR device access"
+    },
+    {
+      "id": "VTX-01",
+      "stage": "Visualization",
+      "deliverable": "Reviewed AI scene/storyboard proposals, presentation variants, stills and short walkthrough; fidelity, provenance, manual comparison and reproducible render package",
+      "hours": 24.0,
+      "depends_on": [
+        "VTX-00"
+      ],
+      "prerequisites": "VTX-00"
+    },
+    {
+      "id": "VTX-02",
+      "stage": "Interactive and XR",
+      "deliverable": "Desktop navigation/selection/layers, metadata and bounded selected-entity text-to-cited-AI-note adapter; revision-linked annotations, missing-map and source-update tests",
+      "hours": 20.0,
+      "depends_on": [
+        "VTX-01"
+      ],
+      "prerequisites": "VTX-01; permitted text fixtures and qualified inference endpoint"
+    },
+    {
+      "id": "VTX-03",
+      "stage": "Interactive and XR",
+      "deliverable": "One-headset PCVR review task, qualified interaction/locomotion, scale/accessibility fallback and measured device performance/failure checks",
+      "hours": 28.0,
+      "depends_on": [
+        "VTX-02"
+      ],
+      "prerequisites": "VTX-02"
+    },
+    {
+      "id": "VTX-04",
+      "stage": "Twin replay",
+      "deliverable": "Local entity/state/replay adapter, fixed synthetic equipment signals, deterministic evidence queries and grounded AI summaries; temporal/unit/quality/unknown-state tests",
+      "hours": 40.0,
+      "depends_on": [
+        "VTX-02"
+      ],
+      "prerequisites": "VTX-02; permitted synthetic state fixtures"
+    },
+    {
+      "id": "VTX-05",
+      "stage": "Integration and handoff",
+      "deliverable": "Existing-gateway local report/proposal integration with artifact hashes, concrete approvals and denial/tamper/stale-proposal tests",
+      "hours": 16.0,
+      "depends_on": [
+        "VTX-01",
+        "VTX-03",
+        "VTX-04"
+      ],
+      "prerequisites": "VTX-01, VTX-03, VTX-04; delivered gateway text-write capability"
+    },
+    {
+      "id": "VTX-06",
+      "stage": "Integration and handoff",
+      "deliverable": "Integrated acceptance, fresh-session rebuild/replay, scoped recovery, asset refresh, recorded limitations and owner/support handoff",
+      "hours": 20.0,
+      "depends_on": [
+        "VTX-05"
+      ],
+      "prerequisites": "VTX-05"
+    }
+  ]
+}

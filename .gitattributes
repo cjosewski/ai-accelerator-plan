@@ -1,0 +1,12 @@
+# Stable text bytes keep generated views and evidence manifests portable.
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
+*.cjs text eol=lf
+*.xlsx binary
+*.pptx binary
+*.pdf binary
+# Existing addendum ledgers are preserved byte-for-byte during this migration.
+docs/plan/*-hours.json -text -whitespace

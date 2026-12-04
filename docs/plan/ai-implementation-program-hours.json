@@ -1,0 +1,67 @@
+{
+  "id": "ADDENDUM-03",
+  "source_document": "ADDENDUM-03-ai-implementation-program.md",
+  "status": "included_scope_proposed_implementation_unbooked",
+  "scheduled": false,
+  "reference_workbook_deliverables": [],
+  "estimate_basis": "Unmeasured attended effort to produce and validate a reusable implementation kit using the authorized Template-T1 structure, synthetic examples, one consolidated review cycle and a bounded dry-run revision. Includes 16 hours of review/rework within 96. Excludes software implementation, client delivery, live training and ongoing support; illustrative engagement person-hours are not product-build hours.",
+  "hours": {
+    "Foundation": 12,
+    "Discovery": 16,
+    "Design": 18,
+    "Delivery": 20,
+    "Adoption": 18,
+    "Validation": 12
+  },
+  "total_hours": 96,
+  "milestones": [
+    {
+      "id": "IP-K01",
+      "stage": "Foundation",
+      "deliverable": "Private template intake/reuse record, sanitized structural crosswalk, charter, scope and executive brief/deck outline",
+      "hours": 12,
+      "depends_on": [],
+      "prerequisites": "Authorized Template-T1 access; structural source review completed for this addendum; private intake-record destination and reviewer confirmed before kit production"
+    },
+    {
+      "id": "IP-K02",
+      "stage": "Discovery",
+      "deliverable": "Readiness/interview guide, workflow/data inventory, anchored scoring cards and two synthetic opportunity examples",
+      "hours": 16,
+      "depends_on": ["IP-K01"],
+      "prerequisites": "K01 charter and reuse boundary"
+    },
+    {
+      "id": "IP-K03",
+      "stage": "Design",
+      "deliverable": "Options/TCO, architecture, controls, impact assessment, RACI and workflow/agent-card templates",
+      "hours": 18,
+      "depends_on": ["IP-K02"],
+      "prerequisites": "K02 evidence fields; current SDD and addendum capability boundaries"
+    },
+    {
+      "id": "IP-K04",
+      "stage": "Delivery",
+      "deliverable": "Pilot and acceptance templates, SDLC/release checklist, risk/incident/rollback and support/handover pack",
+      "hours": 20,
+      "depends_on": ["IP-K03"],
+      "prerequisites": "K03 architecture and control decisions"
+    },
+    {
+      "id": "IP-K05",
+      "stage": "Adoption",
+      "deliverable": "Three training outlines with exercises, champion/communications plan, metrics, financial scenarios and review scorecard",
+      "hours": 18,
+      "depends_on": ["IP-K02", "IP-K04"],
+      "prerequisites": "K02 baseline fields; K04 pilot, operating and handover requirements"
+    },
+    {
+      "id": "IP-K06",
+      "stage": "Validation",
+      "deliverable": "Synthetic end-to-end walkthrough, failed-gate example, arithmetic/traceability checks, consolidated feedback revision and versioned kit release",
+      "hours": 12,
+      "depends_on": ["IP-K01", "IP-K02", "IP-K03", "IP-K04", "IP-K05"],
+      "prerequisites": "K01-K05 complete; reviewer available; no private source content in reusable outputs"
+    }
+  ]
+}

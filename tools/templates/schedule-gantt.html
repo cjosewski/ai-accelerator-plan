@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Schedule Gantt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a fixed left label column + a horizontally scrolling time grid; phases as bands, one row per deliverable, milestones on their own row. */
+:root{
+  --bg:#f7f6f2; --surface:#fffffe; --fg:#15202b; --fg-2:#4a5568; --muted:#8a98a8;
+  --line:#ddd9d0; --grid:#ebe8e0; --band:#efede6; --holiday:#f3e3c9;
+  --track:#2a78d6; --spec:#eb6834; --accent:#d97706; --today:#15202b;
+  --font:'IBM Plex Sans',system-ui,Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15202b; --surface:#1f2d3b; --fg:#f7f6f2; --fg-2:#c9d3dc; --muted:#8a98a8;
+  --line:#33475a; --grid:#263546; --band:#1b2836; --holiday:#3a2f1e;
+  --track:#3987e5; --spec:#d95926; --accent:#f2a33a; --today:#f7f6f2; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#15202b; --surface:#1f2d3b; --fg:#f7f6f2; --fg-2:#c9d3dc; --muted:#8a98a8;
+  --line:#33475a; --grid:#263546; --band:#1b2836; --holiday:#3a2f1e;
+  --track:#3987e5; --spec:#d95926; --accent:#f2a33a; --today:#f7f6f2; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-size:26px;font-weight:600;margin:0;text-wrap:balance}
+.sub{color:var(--fg-2);margin:4px 0 0;max-width:70ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--fg-2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.legend .cut{border:2px dashed var(--muted);background:transparent}
+.legend .ms{width:0;height:0;border:7px solid transparent;border-bottom-color:var(--muted);border-radius:0;transform:translateY(-6px) scale(1,.55)}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;position:relative}
+svg{display:block;font-family:var(--font)}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.4;max-width:320px;opacity:0;transition:opacity .12s;z-index:5}
+.tip b{display:block;font-weight:600}
+.tip .k{color:var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{background:var(--band);font-weight:600;font-size:12px;letter-spacing:.03em}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.tablewrap{overflow-x:auto}
+.note{color:var(--muted);font-size:12px;max-width:90ch}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">AI Accelerator · Track 5 · {{HOURS_PER_WEEK}} h/week</p>
+      <h1>Track 5 delivery targets at {{HOURS_PER_WEEK}} hours per week</h1>
+      <p class="sub">{{SUMMARY}}</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="legend">
+      <span><i style="background:var(--track)"></i>Track-required</span>
+      <span><i style="background:var(--spec)"></i>Specialization</span>
+      <span><i class="cut"></i>Cut-first (dashed)</span>
+      <span><i class="ms"></i>Milestone / gate</span>
+      <span><i style="background:var(--holiday);border:1px solid var(--line)"></i>Holiday risk</span>
+    </div>
+    <div>
+      <button class="btn" id="btnChart" aria-pressed="true">Chart</button>
+      <button class="btn" id="btnTable" aria-pressed="false">Table</button>
+    </div>
+  </div>
+
+  <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+  <div class="tablewrap" id="tableview" hidden></div>
+  <p class="note">{{SOURCE_NOTE}}</p>
+</div>
+
+<script id="data" type="application/json">{{SCHEDULE_JSON}}</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const day = s => Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+  const fmt = s => { const d=new Date(s+'T00:00:00Z'); return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); };
+  const catVar = {'Track-required':'--track','Specialization':'--spec'};
+
+  const esc = value => String(value).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+
+  // stats
+  const planned = D.tasks.reduce((a,t)=>a+t.hours,0);
+  const avail = Math.round(D.hoursPerWeek/7*D.phases.reduce((a,p)=>a+p.days,0));
+  const must = D.tasks.filter(t=>t.priority==='Must').reduce((a,t)=>a+t.hours,0);
+  const cut = D.tasks.filter(t=>t.priority==='Cut-first').reduce((a,t)=>a+t.hours,0);
+  document.getElementById('stats').innerHTML = [
+    [planned,'hours planned'],[avail,'hours available'],[must,'hours Must'],[cut,'hours Cut-first']
+  ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  // geometry
+  const LEFT=320, RIGHT=24, TOP=76, ROW=26, MSROW=112, PAD=16;
+  const t0 = day(D.phases[0].start), t1 = day(D.phases[D.phases.length-1].end)+3;
+  const PX = 6.6; // px per day
+  const W = LEFT + (t1-t0)*PX + RIGHT;
+  const X = s => LEFT + (day(s)-t0)*PX;
+  const Xd = d => LEFT + (d-t0)*PX;
+  const H = TOP + MSROW + D.tasks.length*ROW + PAD;
+
+  const el=(n,a,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;};
+  const svg = el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Gantt of Track 5 deliverables across five phases with gates'});
+  svg.style.minWidth = W+'px';
+
+  // phase bands + labels
+  D.phases.forEach((p,i)=>{
+    const x=X(p.start), w=(day(p.end)-day(p.start)+1)*PX;
+    if(i%2===1) svg.appendChild(el('rect',{x,y:TOP-28,width:w,height:H-TOP+28,fill:css('--band')}));
+    svg.appendChild(el('line',{x1:x,x2:x,y1:TOP-28,y2:H,stroke:css('--line'),'stroke-width':1}));
+    svg.appendChild(el('text',{x:x+8,y:16,'font-size':13,'font-weight':600,fill:css('--fg')},`Phase ${p.n}`));
+    svg.appendChild(el('text',{x:x+8,y:31,'font-size':11,fill:css('--fg')},p.name));
+    svg.appendChild(el('text',{x:x+8,y:45,'font-size':10,fill:css('--muted')},`${fmt(p.start)} – ${fmt(p.end)}`));
+  });
+  // holiday band
+  const hs=X(D.holiday.start), hw=(day(D.holiday.end)-day(D.holiday.start)+1)*PX;
+  svg.appendChild(el('rect',{x:hs,y:TOP-28,width:hw,height:H-TOP+28,fill:css('--holiday'),opacity:.8}));
+  svg.appendChild(el('text',{x:hs+hw/2,y:TOP-20,'font-size':10,'text-anchor':'middle',fill:css('--fg-2')},D.holiday.label));
+  // week ticks
+  for(let d=t0; d<=t1; d+=7){
+    svg.appendChild(el('line',{x1:Xd(d),x2:Xd(d),y1:TOP-4,y2:H,stroke:css('--grid'),'stroke-width':1}));
+    const dt=new Date(d*864e5);
+    svg.appendChild(el('text',{x:Xd(d)+2,y:TOP-6,'font-size':9,fill:css('--muted')},dt.toLocaleDateString('en-US',{month:'numeric',day:'numeric',timeZone:'UTC'})));
+  }
+  svg.appendChild(el('line',{x1:LEFT,x2:W-RIGHT,y1:TOP,y2:TOP,stroke:css('--line'),'stroke-width':1}));
+
+  // milestones row
+  svg.appendChild(el('text',{x:12,y:TOP+MSROW/2+4,'font-size':12,'font-weight':600,fill:css('--fg')},'Milestones and gates'));
+  // Labels are placed greedily: four tiers clear of the diamond band, start- or end-anchored,
+  // taking the first slot that does not overlap an already placed label.
+  const TIERS=[-48,-30,22,40], GAP=12, MINX=160, MAXX=W-RIGHT;
+  const placed=TIERS.map(()=>[]);
+  const textW=(s,bold)=>s.length*6.3*(bold?1.08:1);
+  D.milestones.forEach(m=>{
+    const x=X(m.date)+PX/2, y=TOP+MSROW/2, c=m.accent?css('--accent'):css('--fg-2');
+    svg.appendChild(el('line',{x1:x,x2:x,y1:TOP,y2:H,stroke:c,'stroke-width':1,'stroke-dasharray':'3 4',opacity:.8}));
+    svg.appendChild(el('path',{d:`M${x} ${y-9}l9 9l-9 9l-9-9z`,fill:c}));
+    const txt=`${fmt(m.date)} · ${m.name}`, w=textW(txt,m.accent);
+    let slot=null;
+    for(let t=0;t<TIERS.length&&!slot;t++) for(const end of [false,true]){
+      const a=end?x-14-w:x+14, b=a+w;
+      if(a<MINX||b>MAXX) continue;
+      if(placed[t].some(([l,r])=>a<r+GAP&&b>l-GAP)) continue;
+      slot={t,end,a,b}; break;
+    }
+    if(!slot) slot={t:0,end:x+14+w>MAXX,a:0,b:0};
+    placed[slot.t].push([slot.a,slot.b]);
+    const label=el('text',{x:slot.end?x-14:x+14,y:y+4+TIERS[slot.t],'font-size':11,'font-weight':m.accent?600:400,fill:css('--fg')},txt);
+    if(slot.end) label.setAttribute('text-anchor','end');
+    svg.appendChild(label);
+  });
+  svg.appendChild(el('line',{x1:0,x2:W,y1:TOP+MSROW,y2:TOP+MSROW,stroke:css('--line'),'stroke-width':1}));
+
+  // task rows
+  const tip=document.getElementById('tip'), chart=document.getElementById('chart');
+  D.tasks.forEach((t,i)=>{
+    const y=TOP+MSROW+i*ROW, x=X(t.start), w=Math.max(PX,(day(t.end)-day(t.start)+1)*PX)-2;
+    const col=css(catVar[t.cat]);
+    const g=el('g',{tabindex:0,'aria-label':`${t.id} ${t.name}, ${t.hours} hours, ${fmt(t.start)} to ${fmt(t.end)}`});
+    g.appendChild(el('text',{x:12,y:y+ROW/2+4,'font-size':11,fill:css('--fg')},`${t.id}  ${t.name.length>44?t.name.slice(0,43)+'…':t.name}`));
+    const bar=el('rect',{x,y:y+5,width:w,height:ROW-10,rx:4,fill:col,'fill-opacity':t.priority==='Cut-first'?0.18:0.9,stroke:col,'stroke-width':t.priority==='Cut-first'?1.5:0,'stroke-dasharray':t.priority==='Cut-first'?'4 3':'none'});
+    g.appendChild(bar);
+    if(w>36) g.appendChild(el('text',{x:x+6,y:y+ROW/2+4,'font-size':10,'font-weight':500,fill:t.priority==='Cut-first'?css('--fg'):'#ffffff'},`${t.hours}h`));
+    // hover target bigger than the mark
+    const hit=el('rect',{x:0,y,width:W,height:ROW,fill:'transparent'});
+    g.insertBefore(hit,g.firstChild);
+    const show=(ev)=>{
+      tip.innerHTML=`<b>${esc(t.id)} · ${esc(t.name)}</b>GitHub issue #${t.issueNumber}<br>${t.hours} h · ${esc(t.cat)} · ${esc(t.priority)}<br>${fmt(t.start)} → ${fmt(t.end)}${t.deps?`<br><span class="k">after</span> ${esc(t.deps)}`:''}${t.externalDeps.length?`<br><span class="k">external</span> ${esc(t.externalDeps.join('; '))}`:''}${t.notes?`<br><span class="k">${esc(t.notes)}</span>`:''}`;
+      tip.style.opacity=1;
+      const r=chart.getBoundingClientRect();
+      const px=(ev&&ev.clientX?ev.clientX:r.left+x)-r.left+chart.scrollLeft, py=(ev&&ev.clientY?ev.clientY:r.top+y)-r.top;
+      tip.style.left=Math.min(px+14,chart.scrollWidth-330)+'px'; tip.style.top=(py+14)+'px';
+      bar.setAttribute('fill-opacity',1);
+    };
+    const hide=()=>{tip.style.opacity=0;bar.setAttribute('fill-opacity',t.priority==='Cut-first'?0.18:0.9);};
+    g.addEventListener('mousemove',show); g.addEventListener('mouseleave',hide);
+    g.addEventListener('focus',show); g.addEventListener('blur',hide);
+    svg.appendChild(g);
+  });
+
+  // today line
+  const today=new Date(); const td=Math.round(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/864e5);
+  if(td>=t0&&td<=t1){ svg.appendChild(el('line',{x1:Xd(td)+PX/2,x2:Xd(td)+PX/2,y1:TOP-28,y2:H,stroke:css('--today'),'stroke-width':1.5}));
+    svg.appendChild(el('text',{x:Xd(td)+PX/2+4,y:H-4,'font-size':10,fill:css('--fg')},'today')); }
+  chart.appendChild(svg);
+
+  // table view
+  const tv=document.getElementById('tableview');
+  tv.innerHTML=`<table><thead><tr><th>ID</th><th>Issue</th><th>Deliverable</th><th>Category</th><th>Phase</th><th>Hours</th><th>Priority</th><th>Start</th><th>End</th><th>Depends on</th></tr></thead><tbody>`+
+    D.tasks.map(t=>`<tr><td>${esc(t.id)}</td><td>${t.issueUrl?`<a href="${esc(t.issueUrl)}">#${t.issueNumber}</a>`:`#${t.issueNumber}`}</td><td>${esc(t.name)}</td><td>${esc(t.cat)}</td><td class="num">${t.phase}</td><td class="num">${t.hours}</td><td>${esc(t.priority)}</td><td>${esc(t.start)}</td><td>${esc(t.end)}</td><td>${esc([t.deps,...t.externalDeps.map(d=>'external: '+d)].filter(Boolean).join('; '))}</td></tr>`).join('')+
+    `</tbody></table><p class="note" style="margin-top:12px">Milestones: `+D.milestones.map(m=>`${esc(m.date)} ${esc(m.name)}`).join(' · ')+`</p>`;
+  const bC=document.getElementById('btnChart'), bT=document.getElementById('btnTable');
+  const setView=v=>{ chart.hidden=v!=='chart'; tv.hidden=v!=='table'; bC.setAttribute('aria-pressed',v==='chart'); bT.setAttribute('aria-pressed',v==='table'); try{localStorage.setItem('t5view',v)}catch(e){} };
+  bC.onclick=()=>setView('chart'); bT.onclick=()=>setView('table');
+  try{ const v=localStorage.getItem('t5view'); if(v) setView(v);}catch(e){}
+})();
+</script>
+
+</body></html>
