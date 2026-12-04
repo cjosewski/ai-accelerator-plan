@@ -68,3 +68,9 @@ Cite an entry by its ID (`L-03`) in commit messages, test names, hook messages a
 - **Rule:** when moving issues off a board, remove parents before children, delete every item including duplicates, and re-query after a wait until none remain; never trust the removal call alone. After any issue transfer, run the read-only `backlog_tracker.py` and restore changed managed blocks from the generated text. Rewrite bare references in transferred bodies to their new numbers or to `owner/repo#N`.
 - **Enforced by:** none yet beyond the read-only tracker and an explicit re-query.
 
+## L-10: A test fixture wrote to a real private file outside the repository
+
+- **What happened:** on November 28, 2026, during SDD-05 MS-1 verification, an agent ran test fixtures by hand with `from conftest import *` instead of through the test runner. That form skips names that start with an underscore, so the autouse isolation fixture never ran, and a fixture overwrote a real private file outside the repository. The file had no backup, so Chad recreated it.
+- **Symptom to search for:** a private input file outside the repository with a recent modification time after a test or probe run; a test or probe run from a shell that exports real input paths.
+- **Rule:** no tool or test writes a real private input file; agents never import test fixtures outside the test runner, and every manual probe points its inputs at a fresh temporary directory first. Private input files are kept read-only and backed up by their owner.
+- **Enforced by:** fixture isolation tests and the probe rule in the implementation repository.

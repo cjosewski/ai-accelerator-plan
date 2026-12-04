@@ -46,7 +46,7 @@ The four [scope addenda](SCHEDULE.md) cover reality capture/photogrammetry/Gauss
 - Chad owns delivery. Accountability partners provide mutual support, not shared project ownership.
 - Preserve all three Must domains. Reduce Cut-first scope, then Should, before proposing changes to required work.
 - Track AI Accelerator bootcamp mini-courses 1–8 and exercises in P1-01, with the other learning blocks kept in their own rows. Their flexible learning windows run through the February 14, 2027 bootcamp end, without hard individual deadlines (D-PLAN.51). MP1/MP2 implementation and submission remain separate; preserve the owner-approved early MP1 start and current learning requirements.
-- Select the capstone after MP8; MP9 remains retired. The General prerequisite does not apply (D-PLAN.15). Obtain any assessment adaptation approvals explicitly.
+- Select the capstone after MP8; MP9 remains retired. The General prerequisite does not apply (D-PLAN.15). Assessment adaptations are Chad's decision and need no program approval (D-PLAN.54).
 - Use open-source or standalone personal corpora with verified permissions. Use no third-party proprietary or confidential material.
 - Addendum 03 uses only sanitized planning methods from an authorized template; source files and business details stay outside repositories.
 - Keep geometry/measurement evidence distinct from visual rendering. A demonstration is not a commissioned operational twin or engineering sign-off.
