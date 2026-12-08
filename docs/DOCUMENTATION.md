@@ -38,7 +38,7 @@ Herd is the separate Herd project (D-PLAN.55); its contracts and program records
 
 ## Public-content rule
 
-This repository is public (D-PLAN.58). Everything committed here, including commit messages and generated issue text, is public. The public plan keeps `project.json`, the schedules, the technical content of the SDDs, decisions, tools, tests, generated views and progress at summary level. Six categories stay out:
+This repository is private; its screened public copy is `cjosewski/ai-accelerator-plan` (D-PLAN.58, corrected by D-PLAN.68). Files committed here can be published there, so they follow this rule. The public plan keeps `project.json`, the schedules, the technical content of the SDDs, decisions, tools, tests, generated views and progress at summary level. Six categories stay out:
 
 1. **Course material.** Requirement documents, run sheets, tracker answers, portal links and paraphrases of the paid curriculum's specifications. Cite them as "program requirement (course material, not reproduced here)".
 2. **Personal details.** Employment status, finances and course staff names; use roles instead. Course-required portfolio deliverables are described generically.

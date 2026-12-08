@@ -4,7 +4,7 @@ Execution schedule adopted 2026-11-14 from the implementation plan: 37 deliverab
 
 **Edit [project.json](../../project.json), then run `python tools/generate_schedule.py`.** This view is not an independent source.
 
-Semantic source SHA-256: `6c63af051a9d8830832664a366abc70aa6b847cb8e50a89be3a09c754bdc92ff`.
+Semantic source SHA-256: `bfa3ac51233c425fadce8e565c20a4ce1a09fb3a06c754239e604f7283ad7b68`.
 
 ## Phase capacity
 
@@ -21,8 +21,8 @@ Semantic source SHA-256: `6c63af051a9d8830832664a366abc70aa6b847cb8e50a89be3a09c
 | ID | Issue | Deliverable | Phase | Reference h | Priority | Start | End | Dependencies |
 | --- | --- | --- | ---: | ---: | --- | --- | --- | --- |
 | P1-01 | #1 | Bootcamp mini-courses, block 1 | 1 | 20 | Must | 2026-11-02 | 2027-02-14 | — |
-| P1-03 | #4 | Mini Project 1 | 1 | 26 | Must | 2026-11-13 | 2026-11-29 | P1-01 |
-| P1-04 | #5 | Mini Project 2 | 2 | 22 | Must | 2026-11-30 | 2026-12-06 | P1-01 |
+| P1-03 | #4 | Mini Project 1 | 1 | 26 | Must | 2026-11-13 | 2026-12-07 | P1-01 |
+| P1-04 | #5 | Mini Project 2 | 2 | 22 | Must | 2026-11-30 | 2026-12-13 | P1-01 |
 | P1-05 | #6 | Open corpora plus code-task datasets | 1 | 22 | Must | 2026-11-19 | 2026-12-03 | — |
 | P1-06 | #8 | Portfolio site: scaffold and deploy | 2 | 8 | Should | 2026-11-28 | 2026-11-30 | — |
 | P2-01 | #9 | Bootcamp mini-courses, block 2 | 2 | 12 | Must | 2026-12-03 | 2027-02-14 | P1-01 |

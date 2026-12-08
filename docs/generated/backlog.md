@@ -2,7 +2,7 @@
 
 Generated from owning SDD/addendum ledgers and `backlog-source.json`. Do not edit this view. Regenerate with `python tools/generate_backlog.py`.
 
-Source-set SHA-256: `7f42c3c867f559ca2d8d805c8459c75c700bd7d0b2769d050ea36139a94d1722`.
+Source-set SHA-256: `693e098b1c552ef55f95aad66710f6d46e79318b5778ac47b4fb05e4b4ecac41`.
 
 The inventory contains 134 component milestones (1251.75 h), 43 addendum milestones (676 h) and two environment packages (11.5 h). The 179 leaves and 4 addendum parents require 183 new issues. Herd components are an independent project (D-PLAN.55); a satisfied Herd prerequisite appears only as external text.
 

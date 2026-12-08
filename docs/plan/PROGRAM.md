@@ -56,4 +56,4 @@ The four [scope addenda](SCHEDULE.md) cover reality capture/photogrammetry/Gauss
 
 Python/agent work requires a Linux or WSL2 environment with a CUDA GPU. Native CAD/GIS tools require Windows. An optional second inference node and additional qualification targets may be used; hardware capability claims require measured evidence. Herd's serving endpoint was accepted for this plan; broader serving qualifications belong to the separate Herd project.
 
-Repositories use `aia-` names. This planning repository is public (D-PLAN.58) and owns program coordination. Herd owns product implementation and its reviewed technical documentation. New components receive their SDD ownership when their repository is ready, recorded in the central index.
+Repositories use `aia-` names. This planning repository is private, with a screened public copy (D-PLAN.68), and owns program coordination. Herd owns product implementation and its reviewed technical documentation. New components receive their SDD ownership when their repository is ready, recorded in the central index.

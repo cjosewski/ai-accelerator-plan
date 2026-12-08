@@ -3,7 +3,7 @@
   "sources": [
     {
       "path": "project.json",
-      "sha256": "15ab05d8ca5ec5bf5130e22ceaec87d0b0f82bfca5df4f99924fd44ed834e9c6"
+      "sha256": "5c586a766c131ce0d34418b6f36eb830902cbfda71a8123e8efe76087b3d4af0"
     },
     {
       "path": "tools/generate_parent_issues.py",
@@ -37,7 +37,7 @@
       "key": "P1-03",
       "kind": "baseline",
       "title": "P1-03 · Mini Project 1",
-      "body": "## Execution context — P1-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-13 → 2026-11-29.\n**Reference allowance:** 26 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "body": "## Execution context — P1-03\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-13 → 2026-12-07.\n**Reference allowance:** 26 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
       "parent": null,
       "dependencies": [],
       "engineering_hours": null,
@@ -55,7 +55,7 @@
       "key": "P1-04",
       "kind": "baseline",
       "title": "P1-04 · Mini Project 2",
-      "body": "## Execution context — P1-04\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-30 → 2026-12-06.\n**Reference allowance:** 22 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
+      "body": "## Execution context — P1-04\n\nThis context is generated from the approved planning sources. The linked owning specification and recorded owner decisions govern acceptance; the issue's human checklist, evidence and discussion remain maintained here.\n\n**Reference window:** 2026-11-30 → 2026-12-13.\n**Reference allowance:** 22 h · **Priority:** Must.\n**Reference prerequisites:** P1-01 / #1\n\n### Completion and evidence\n\n- Completion criteria: the linked owning specification and recorded owner decisions; course requirements: program requirement (course material, not reproduced here).\n- Record any adaptation Chad adopts (D-PLAN.54) before claiming completion.\n\n### Sources\n\n- [Canonical schedule registry](project.json)\n- [Scope and capacity policy](docs/plan/SCHEDULE.md)\n- Course requirements: program requirement (course material, not reproduced here)\n- [Adaptation decisions (D-PLAN.54)](docs/plan/DECISIONS.md)\n\nReference dates are maintained from project.json. Historical R40 dates or older issue IDs inside dated research are not the current schedule.\n",
       "parent": null,
       "dependencies": [],
       "engineering_hours": null,

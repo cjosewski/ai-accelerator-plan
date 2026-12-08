@@ -1,6 +1,6 @@
 # Documentation consolidation — November 7, 2026
 
-Chad approved this consolidation. This planning repository is the program documentation home; it is public since December 3, 2026 (D-PLAN.58). The local workspace root remains a container. Start at the [documentation index](README.md) and use the [ownership rules](DOCUMENTATION.md) for future changes.
+Chad approved this consolidation. This planning repository is the program documentation home; it is private, with a screened public copy at `cjosewski/ai-accelerator-plan` since December 3, 2026 (D-PLAN.68). The local workspace root remains a container. Start at the [documentation index](README.md) and use the [ownership rules](DOCUMENTATION.md) for future changes.
 
 ## Source and destination
 

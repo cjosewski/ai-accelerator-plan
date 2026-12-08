@@ -136,7 +136,7 @@
     },
     {
       "path": "project.json",
-      "sha256": "15ab05d8ca5ec5bf5130e22ceaec87d0b0f82bfca5df4f99924fd44ed834e9c6"
+      "sha256": "5c586a766c131ce0d34418b6f36eb830902cbfda71a8123e8efe76087b3d4af0"
     }
   ],
   "summary": {
@@ -6072,5 +6072,5 @@
       "body": "**ENV:GAP-00.6 · Core · 8 h environment inventory**\n\nSource: [GAP-00.6 ledger](docs/sdd/SDD-00-system-architecture.md#9-architecture-work-ledger) and [environment recipe](docs/sdd/SDD-00-system-architecture.md#7-environments-and-topologies). Coordinated under P1-01/#1, but outside its 20 h course allowance and outside the 1251.75 h component totals. The two environment packages total 11.5 h. No dates are assigned.\n\n### Scope and expected outputs\nServing and fine-tune environments, with the multi-GPU serving smoke and its recorded failure class (5 h in the environment session, 3 h before P3-02; gpu-env-vllm Contradicts 4 sizes 6–10 h)\n\n### Prerequisites\nSDD-00 §7.1; GAP-00.5 plumbing/preflight; Herd smoke protocol and SDD-12 probe requirements.\n\n### Completion evidence\nRecord isolated serving/training environments, dependency pins, GPU availability and the required smoke/probe results. Run the multi-GPU serving smoke and record its failure class; retain the fine-tune preparation evidence before its consumer starts.\n\nReconcile any existing work with retained evidence before marking this issue complete. Herd interface acceptance alone does not establish these environment checks. The architecture ledger's old calendar dates are historical; current dates require a planning decision.\n"
     }
   ],
-  "source_sha256": "7f42c3c867f559ca2d8d805c8459c75c700bd7d0b2769d050ea36139a94d1722"
+  "source_sha256": "693e098b1c552ef55f95aad66710f6d46e79318b5778ac47b4fb05e4b4ecac41"
 }
